@@ -9,7 +9,7 @@
 \emergencystretch=2em
 \title{Volume-kernel causal set d'Alembertians at light-cone cusps:\\stability in flat space or a continuum limit, not both}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.0, 24 December 2026}
+\date{Preprint, version 1.1, 24 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -133,8 +133,8 @@ A point $x$ is compared with all points close to its past light cone, most of th
 \item The class is: one function of the interval volume $V(y,x)$, as in Definition~\ref{adm} or in \eqref{fam}, in dimension four. Operators that see more of the order inside the interval, or an additional structure, are not covered. The local operator of Bogu\~n\'a and Krioukov \cite{BK} is an example. An additional term on the light cone, as in \cite{SA}, does not help if it is written with the volume, see Remark~\ref{lcterm}.
 \item For regions smaller than the distance to the first caustic nothing changes, and at finite density nothing is infinite.
 \item ``Growing solution'' refers to exponentials of the averaged operator in flat space. We make no other claim on evolution. The implication goes in one direction only. An unstable operator need not have the right limit at cusps: four layers are neither stable nor have this limit.
-\item Theorem~\ref{F} is about special points of a special spacetime. We do not know whether a kernel with $M(\frac97)=0$ converges for almost every $x$ in every spacetime, or in the sense of distributions.
-\item For the action we prove nothing here. For one curved spacetime with four layers its divergence is due to \cite{K}, for some vacuum regions see \cite{C1}.
+\item Theorem~\ref{F} is about special points of a special spacetime. We do not know whether a kernel with $M(\frac97)=0$ converges for almost every $x$ in every spacetime, or in the sense of distributions. In the sense of distributions it does on every compact set of points $x$ for which all points of $\partial J^-(x)\cap\operatorname{supp}\phi$ other than $x$ are regular or simple cusps, by the later paper \cite[Proposition~1]{C4}.
+\item For the action we prove nothing here. For one curved spacetime with four layers its divergence is due to \cite{K}, for some vacuum regions see \cite{C1}. For causal intervals in general spacetimes and all admissible kernels see the later paper \cite{C4}: if the two ends are close to two points that are conjugate with a simple cusp along the only causal curve between them, the law of Theorem~\ref{T} has a counterpart for the mean action, for almost all positions of the ends.
 \end{itemize}
 
 \subsection*{Earlier work}
@@ -153,8 +153,9 @@ Then $\rho^{3/2}\int\psi f(\rho V)=\sum_ia_iz_iM(z_i)\rho^{3/2-z_i}-\frac32\beta
 \end{lemma}
 \begin{proof}
 $\int\psi f(\rho V)=-\rho\int_0^\infty f'(\rho v)N(v)\dd v$, and $N$ is bounded. We have $-\rho\int f'(\rho v)v^z\dd v=\rho^{-z}zM(z)$ and
-\[\begin{aligned}-\rho\int_0^\infty f'(\rho v)v^{3/2}\ln\tfrac1v\dd v&=\rho^{-3/2}\Bigl[\tfrac32M(\tfrac32)\ln\rho+\int_0^\infty f'(s)s^{3/2}\ln s\dd s\Bigr]\\&=-\rho^{-3/2}\bigl[\tfrac32M'(\tfrac32)+M(\tfrac32)\bigr].\end{aligned}\]
-Replacing the integrals over $(0,\infty)$ by integrals over $(0,v_0)$ costs $O(\rho^{-5})$, and $\rho\int|f'(\rho v)|\,o(v^{3/2})\dd v=o(\rho^{-3/2})$.
+\[\begin{aligned}&-\rho\int_0^\infty f'(\rho v)v^{3/2}\ln\tfrac1v\dd v\\&\quad=\rho^{-3/2}\Bigl[\tfrac32M(\tfrac32)\ln\rho+\int_0^\infty f'(s)s^{3/2}\ln s\dd s\Bigr]\\&\quad=-\rho^{-3/2}\bigl[\tfrac32M'(\tfrac32)+M(\tfrac32)\bigr].\end{aligned}\]
+Replacing the integrals over $(0,\infty)$ by integrals over $(0,v_0)$ costs $O(\rho^{-5})$, and
+\[\rho\int|f'(\rho v)|\,o(v^{3/2})\dd v=o(\rho^{-3/2}).\qedhere\]
 \end{proof}
 \begin{lemma}\label{char}
 A kernel is admissible if and only if \eqref{cond} holds. If $f$ is admissible and $\phi$ has support in a small ball around $x\in N$, then $B^f_\rho\phi(x)\to(\Box-\frac12R)\phi(x)$.
@@ -415,7 +416,7 @@ This is a constant times the rapidity, as it must be, since the boosts of the $(
 A minimum of type $\theta^{2k}$ of which $y$ unfolds only $1,\theta,\theta^2$ (this much is always unfolded) has $z=\frac{6k-3}{3k+1}$, that is $\frac97,\frac32,\frac{21}{13},\dots$. Each further unfolded direction raises $z$. So below $\frac32$ there is only $\frac97$, and $\frac32$ itself appears only for $k=3$ if the fourth direction does not unfold at all, as in Section~\ref{lens}. If it does, a sextic focus has $z=\frac{18}{10}$. Two directions focused at once, the ring behind a round lens and the focus of a plane wave have $z=2$. For a generic metric one expects only regular points and simple cusps for all $x$ outside a set of codimension one. In the spacetime \eqref{lensg}, for $x$ near $x_0$ with $z_{x,1}\ne0$, all points of the cone near the focus are regular or simple cusps, because the fourth derivative of the function $e$ is positive there. So the kernel \eqref{five} has the right limit at these $x$, and the set of exceptional points near $x_0$ is the hypersurface $\{z_1=0\}$, which has measure zero.
 \end{remark}
 \begin{remark}[averages over $x$; by hand]
-The constants in Sections~\ref{cusps} to \ref{shell} depend continuously on $x$. So we expect that for a stable kernel the integral of $B^f_\rho\phi(x)$ against a function of $x$ near $x_0$ diverges as well, in the situation of Corollary~\ref{alt}(c). This is not proved here. For the lens of \cite{C1} the limit is uniform in $x$, by the theorem and the remark there for finitely many layers, so there the average diverges too.
+The constants in Sections~\ref{cusps} to \ref{shell} depend continuously on $x$. So we expect that for a stable kernel the integral of $B^f_\rho\phi(x)$ against a function of $x$ near $x_0$ diverges as well, in the situation of Corollary~\ref{alt}(c). This is not proved here; it follows from \cite[Proposition~1]{C4} if all points of the cones in the support are regular or simple cusps, with the sign of $J$ computer-assisted. For the lens of \cite{C1} the limit is uniform in $x$, by the theorem and the remark there for finitely many layers, so there the average diverges too.
 \end{remark}
 \begin{remark}[where such cusps occur]
 Proved: in the vacuum region of the lens of \cite{C1}, and for all metrics close to it. Known from other work, type of the points not proved here: the light cones of the Kerr metric have caustic tubes whose section is an astroid with four cusps \cite{RB,Kl}. By hand: one expects simple cusps behind every lens that is not exactly round. There are none in flat or hyperbolic Friedmann spacetimes and in de Sitter space \cite{C2}.
@@ -433,6 +434,9 @@ The folder \texttt{programs} contains the following programs. Each ends with a l
 \section{Search for earlier work}\label{search}
 The search was made on 24 December 2026 in three steps and is not finished. \emph{Searched:} the public repository \cite{K}, all branches, pull requests, issues and notes, by words, with the pull requests 164, 165, 184 and the notes named above read; other public repositories on causal sets by description; DataCite, which covers Zenodo and OSF, for causal sets with caustics, cusps, conjugate points, the d'Alembertian, smearing and layers, and for causal sets in general since 20 November (titles of the newer half, and the abstracts of the closest records); the INSPIRE lists of papers that cite \cite{BBD,Be,ASS,BD,S,D,DLL,BK,MW,BEP}, for some of them only recent years (titles); the arXiv listings of October to 23 December 2026 in gr-qc, hep-th and math-ph, and a part of the gr-qc listing of 24 December (titles); HAL (one query); OpenAlex, records on causal sets since October 2026 (about 200 of 267 titles). \emph{Read:} the texts of \cite{ASS,BBD,Be,U}; Sections 1 to 4 of \cite{U3}; \cite{Kh2} except the appendix and the data; the passages on the Mellin transform in \cite{Ka}; the part on the continuum limit in \cite{BEP}, the rest by words; parts of \cite{Cl,MW,S}; in \cite{BK}, whose operator is studied in Minkowski space, only the passages found with the words curvature, caustic and stability. \emph{Not searched, or not read:} Semantic Scholar, viXra, MathOverflow; the full texts of \cite{BK,Cl,Ka,MW}; \cite{Ma}, of which we know only the abstract; \cite{GDT}, which we know only through \cite{ASS,Cl}; the literature on Mellin and Bessel transforms, where the calculation behind \eqref{sum} is standard, and on fractional moments of spectral densities. In the works that we read we did not find Theorem~\ref{nos} and, apart from the mechanism in \cite{K}, not Theorem~\ref{F}; for the reasons just given this is not a claim of priority. If you know earlier work, please write to the author, and it will be credited.
 
+\section*{Versions}
+Version 1.0, 24 December 2026: first version. Version 1.1, 24 December 2026: two items of Section~1 and the remark on averages over $x$ say what has been proved since in \cite{C4}. The theorems, their numbers, the proofs and the programs are unchanged. No proof here uses \cite{C4}.
+
 \section*{Use of AI tools}
 Artificial intelligence was used for assistance in this work: in finding and writing the proofs, in the programs, in the literature search, in the internal checks and in the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
 
@@ -447,6 +451,7 @@ Artificial intelligence was used for assistance in this work: in finding and wri
 \bibitem{C1} A.~Canli, Light-cone cusps and the continuum limit of the causal set d'Alembertian in four dimensions, version 1.1, 2026, \texttt{github.com/arhancanli/quantavane-causal-set-caustics}.
 \bibitem{C2} A.~Canli, The continuum limit of the four-dimensional causal set action in regions without null conjugate points, version 1.1, 2026, \texttt{github.com/arhancanli/quantavane-causal-set-continuum-limit}.
 \bibitem{C3} A.~Canli, Stable averaged causal set d'Alembertians in every dimension, and a bounded Green function in four dimensions, version 2.0, 2026, \texttt{github.com/arhancanli/quantavane-stable-causal-set-dalembertian}.
+\bibitem{C4} A.~Canli, The mean causal set action of regions whose light cones have cusps, version 1.0, 2026, \texttt{github.com/arhancanli/quantavane-causal-set-action-at-cusps}.
 \bibitem{Cl} S.~M.~Cleary, Sign structure of the Fourier transform of causal-set volume kernels, and the failure of spectral positivity for retarded volume-kernel d'Alembertians, Zenodo, 13 December 2026, doi:10.5281/zenodo.25163647.
 \bibitem{D} F.~Dowker, Boundary contributions in the causal set action, Class.\ Quantum Grav.\ 38 (2021) 075018, arXiv:2007.13206.
 \bibitem{DLL} F.~Dowker, R.~Liu, D.~Lloyd-Jones, Timelike boundary and corner terms in the causal set action, Class.\ Quantum Grav.\ 42 (2025) 205006, arXiv:2501.00139.
