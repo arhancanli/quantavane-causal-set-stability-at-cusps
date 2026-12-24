@@ -1,0 +1,48 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh stops with an error if the program fails (pipefail) or if no line
+# of its whole output begins with the RESULT text that is given as first argument.
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numpy and python-flint
+        run: python3 -m pip install numpy==2.5.4 python-flint==0.9.0
+      - name: Exact numbers, rational arithmetic
+        run: |
+          ./run_and_check.sh "RESULT exact all identities hold" python3 exact.py
+      - name: Exact numbers, control with changed coefficients
+        run: |
+          ./run_and_check.sh "RESULT exact control: identities fail, as they must" python3 exact.py wrong
+      - name: Sum rule of Theorem 1 for five kernels, floating point
+        run: |
+          ./run_and_check.sh "RESULT symbol the identity holds for five kernels; only the five-layer kernel changes sign" python3 symbol.py
+      - name: Sum rule, control with a kernel that is not normalised
+        run: |
+          ./run_and_check.sh "RESULT symbol control: the identity fails, as it must" python3 symbol.py wrong
+      - name: Sum rule in high precision, control inside
+        run: |
+          ./run_and_check.sh "RESULT sumrule the identity holds for five kernels within 1e-14, the control fails" python3 sumrule.py
+      - name: Constant of Theorem 5 for two kernels, floating point
+        run: |
+          ./run_and_check.sh "RESULT focus n=6: alpha and the same constant for both kernels" python3 focus.py
+      - name: Constants at a cusp for two kernels, floating point
+        run: |
+          ./run_and_check.sh "RESULT focus n=4: four layers 0.0319, five layers 0" python3 focus.py 4
+      - name: Constant of Theorem 5, control with one changed coefficient
+        run: |
+          ./run_and_check.sh "RESULT focus control: the changed kernel gives another constant, as it must" python3 focus.py wrong

@@ -1,0 +1,474 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}{Definition}\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\,d}\newcommand{\eps}{\varepsilon}\newcommand{\la}{\lambda}\newcommand{\La}{\Lambda}
+\newcommand{\vol}{\operatorname{vol}}\newcommand{\re}{\operatorname{Re}}\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\one}{\mathbf 1}\newcommand{\E}{\mathbf E}\newcommand{\Var}{\operatorname{Var}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\supp}{\operatorname{supp}}
+\emergencystretch=2em
+\title{Volume-kernel causal set d'Alembertians at light-cone cusps:\\stability in flat space or a continuum limit, not both}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The mean of a causal set d'Alembertian over sprinklings of density $\rho$ is an integral over the past of a point $x$ with a kernel $f(\rho V)$, where $V$ is the volume of the causal interval. We study the limit $\rho\to\infty$ in four-dimensional globally hyperbolic spacetimes when the past light cone of $x$ has a cusp in the support of the field. For every fast decaying kernel with the right limit in Minkowski space we find at simple cusps, next to $\Box-\frac12R$, the term $\rho^{3/14}c(f)$ times an explicit integral of the field over the curve of cusps. The number $c(f)$ is an integral of $-g$ with a positive weight, where $g$ is the symbol of the flat operator at spacelike momenta. For finitely many layers this identity is another form of a formula of Khedayr; the structure behind it was stated before by Umemoto, and for special kernels by Kaneko. The number $c(f)$ is positive if the flat operator has no exponentially growing solution $e^{\gamma t}$. So every kernel that is stable in flat space diverges at cusps, and every kernel for which the limit at cusps is $\Box-\frac12R$ has a growing solution. The simplest kernel of the second kind has five layers; that five layers are never stable is a theorem of Umemoto. We also give a spacetime with null dust and a point at which all these kernels have the same wrong finite limit. The hypothesis on null geodesics in the theorem of Belenchia, Benincasa and Dowker can therefore not be dropped for any operator of the generalized family. The exponent $\frac3{14}$ was found before in a public repository, for the action of one curved spacetime with four layers. Operators that use more than the volume are not covered. The results concern the mean. For smeared operators they hold in mean square on a single sprinkling, if the nonlocality length tends to zero slowly enough. The proofs are by hand; the sign of one constant is computer-assisted.
+\end{abstract}
+
+\section{The question and the results}\label{intro}
+\subsection*{The operators}
+A causal set that looks like a spacetime $(N,g)$ is made by sprinkling: a Poisson process of density $\rho=\ell^{-4}$, ordered by the causal order. Here $N$ is a four-dimensional globally hyperbolic spacetime with a smooth metric of signature $(-,+,+,+)$. Let $V(y,x)$ be the volume of $J^+(y)\cap J^-(x)$. Benincasa and Dowker \cite{BD} defined a d'Alembertian on causal sets with four layers, and Aslanbeigi, Saravani and Sorkin \cite{ASS} a family with any number of layers. The mean over sprinklings of an operator of this family is
+\begin{equation}\label{B}
+B^f_\rho\phi(x)=c_0\sqrt\rho\,\phi(x)+c_1\rho^{3/2}\int_{J^-(x)}\phi(y)\,f(\rho V(y,x))\dd\vol(y),\qquad \phi\in C_c^\infty(N).
+\end{equation}
+\begin{definition}\label{adm}
+A kernel is a real function $f\in C^1(0,\infty)$ with $|f(s)|+s|f'(s)|\le C(1+s)^{-5}$, together with real numbers $c_0,c_1$. It is \emph{admissible} if in Minkowski space $B^f_\rho\phi\to\Box\phi$ at every point, for all $\phi\in C_c^\infty(\R^4)$.
+\end{definition}
+Every finite choice of layers with the right limit in flat space is admissible. So is the mean of its smeared version at a fixed scale (Section~\ref{smear}). Put
+\[M(z)=\int_0^\infty s^{z-1}f(s)\dd s,\qquad 0<\re z<5 .\]
+We show in Lemma~\ref{char} that a kernel is admissible if and only if
+\begin{equation}\label{cond}
+M(\tfrac12)=M(1)=M(\tfrac32)=0,\qquad c_1M'(\tfrac32)=-\tfrac43\sqrt{\pi/6},\qquad c_0=-3c_1M'(1).
+\end{equation}
+For finitely many layers these are the conditions of \cite{ASS}. The operator with four layers has $f_4(s)=(1-9s+8s^2-\frac43s^3)e^{-s}$, $c_1=-c_0=\frac4{\sqrt6}$ and $M(z)=\Gamma(z)P(z)$ with $P(z)=-\frac43(z-\frac12)(z-1)(z-\frac32)$.
+
+Belenchia, Benincasa and Dowker \cite{BBD} proved $B_\rho\phi(x)\to(\Box-\frac12R)\phi(x)$ for four layers, if every point of $\partial J^-(x)\cap\supp\phi$ lies on only one null geodesic from $x$. They note that the other points form ``a set of measure zero in $\partial J^-(x)$'' and that ``It might be possible to construct a proof in the general case'' by a covering. Belenchia \cite{Be} proved the limit near $x$ for all operators of the family and conjectures that it extends to configurations ``where the support of the field is not restricted to be in the near region''. We ask what happens for the whole family when the light cone of $x$ has cusps.
+
+\subsection*{A sum rule in flat space}
+For $\gamma>0$ the function $e^{\gamma t}$ is decreasing towards the past, the integral \eqref{B} converges absolutely, and
+\begin{equation}\label{g}
+B^f_\rho e^{\gamma t}=\sqrt\rho\;g\bigl(\gamma^2/\sqrt\rho\bigr)\,e^{\gamma t}\quad\text{in Minkowski space, with a continuous }g:(0,\infty)\to\R .
+\end{equation}
+This $g$ is the symbol of \cite{ASS}, taken at the momenta $p$ with $p\cdot p=\gamma^2>0$. An operator is called stable in \cite{ASS} if $g(Z)$ has no zero except $Z=0$ in the complex plane. We only use the weaker property that $g$ has no zero on the half line $Z>0$, that is, that $B^f_\rho\phi=0$ has no solution $e^{\gamma t}$ with $\gamma>0$.
+\begin{theorem}[the identity \eqref{sum} for finitely many layers is due to Khedayr \cite{Kh2}, see below]\label{S}
+(a) Let $f$ be admissible. For $1<z<\frac32$
+\begin{equation}\label{sum}
+c_1M(z)=\kappa(z)\int_0^\infty\bigl(-g(Z)\bigr)Z^{1-2z}\dd Z,\qquad\kappa(z)=\frac{(2z-1)\,4^{2z-1}}{\pi\,\Gamma(2-2z)^2}\Bigl(\frac\pi{24}\Bigr)^z>0 ,
+\end{equation}
+and the integral converges absolutely. If $B^f_\rho\phi=0$ has no solution $e^{\gamma t}$ with $\gamma>0$ in Minkowski space, in particular if the operator is stable, then $c_1M(z)>0$ for all $z\in(1,\frac32)$.
+
+(b) If $c_1M(z)\le0$ for one $z\in(1,\frac32)$, then $g$ changes its sign at some $Z_0>0$, which does not depend on $\rho$. For each $k\in\R^3$ with $|k|^2<P_0:=Z_0\sqrt\rho$ the function $e^{\gamma t+ik\cdot x}$ with $\gamma=(P_0-|k|^2)^{1/2}$ is then an exponentially growing solution of $B^f_\rho\phi=0$ in Minkowski space.
+\end{theorem}
+Positive moments do not imply stability. For four layers $g$ has no zero on $Z>0$ and $c_1M(\frac97)=0.094>0$, but $g$ has two complex zeros \cite{ASS,C3}.
+
+\emph{Where the identity comes from.} For finitely many layers \eqref{sum} is not ours. In the proof of Proposition~1 of \cite{Kh2} (dated 23 December 2026, published on 24 December) Khedayr writes the symbol in every dimension as an integral over $M$. In dimension four and in our notation this formula is
+\begin{equation}\label{MB}
+g(Z)-c_0=\frac{c_1}{2\pi i}\int_{\re s=s_0}4\pi\,M(s)\Bigl(\frac\pi{24}\Bigr)^{-s}2^{1-4s}\,\Gamma(1-2s)\,\Gamma(2-2s)\,Z^{2s-2}\dd s,\qquad0<s_0<\tfrac12 .
+\end{equation}
+If the line is moved to $1<\re s<\frac32$, then, because of the zeros of $M$ at $\frac12$ and $1$, only a residue at $s=1$ is left. It cancels $c_0$, and the inversion formula for Mellin transforms gives \eqref{sum} with the same $\kappa$. Khedayr considers at most six layers in dimension four, but this argument does not depend on the number of layers. Kaneko \cite{Ka} had used the same representation for the kernels of least degree with the zeros $\frac12,1,\frac32,2,\dots$ (2 October 2026). Umemoto \cite{U3} (4 December 2026) states the structure for every polynomial layer function: the kernel in momentum space is a polynomial in the dilation operator, given by the moments of $f$, applied to one fixed kernel. This is stated for the spin-2 kernel of the mean action, where Umemoto also derives that an integral against a power is a moment of $f$ times a number that does not depend on $f$. It is used there as we do in part (b): an integral against a power that vanishes forces a change of sign \cite[Theorem~1, conditional]{U3}. Umemoto also notes that the formula for the kernel holds for the d'Alembertians too and follows directly from \cite{ASS}. The formula for $g$ with the Bessel function $K_1$, from which all this is calculated, is in \cite{ASS}, and according to \cite{ASS} it goes back to Gonz\'alez Dom\'inguez and Trione \cite{GDT}. In these papers, as far as we have read them (Section~\ref{search}), we did not find the following: the conclusion that an operator without growing solutions has $c_1M(z)>0$ on the whole interval, part (b) for the d'Alembertians, kernels that are not polynomials times $e^{-s}$ (Umemoto mentions this possibility and does not pursue it), and the use in curved spacetime. At the two ends of the interval the conclusion is known: the necessary condition for stability in \cite[Proposition~3]{U} is what $c_1M(z)>0$ says for $z\to1$ and $z\to\frac32$.
+
+\subsection*{The law at cusps}
+Let $y\in\partial J^-(x)$, $y\ne x$. We call $y$ \emph{regular} (for $x$) if $x$ is not conjugate to $y$ along any null geodesic from $y$ to $x$; there may be several of them. We call $y$ a \emph{simple cusp} if $x$ is conjugate to $y$ along exactly one null geodesic $\gamma$ from $y$ to $x$, if the singularity is of type $A_3$ (Definition~\ref{cuspdef}), and if there is besides $\gamma$ at most one more null geodesic from $y$ to $x$, whose covector at $y$ is not in the span of the covectors $\ip{k_0}\cdot,\ip{k_1}\cdot,\ip{k_2}\cdot$ below. The caustic of $x$ has a cusp ridge at such points. The simple cusps form a smooth curve $C_x\subset\partial J^-(x)$, which ends where a second sheet of the cone crosses it (Lemmas~\ref{unfold} and~\ref{second}). Folds never lie on $\partial J^-(x)$ \cite[Remark 2]{C2}.
+
+At a simple cusp let $\gamma:[0,L]\to N$ be the affinely parametrised null geodesic from $y$ to $x$. For a null direction $k$ at $y$ near $k_0=\gamma'(0)$ consider the depth by which the ray in the direction $k$ misses $x$ (Section~\ref{constant}). Let $k(\vartheta)=k_0+\vartheta k_1+\vartheta^2k_2+O(\vartheta^3)$ be the curve of \emph{critical} directions: $k_1$ is the focused direction, and for each $\vartheta$ the depth is smallest among the directions $k(\vartheta)+se_2$, where $e_2$ is transversal to $k_0$ and $k_1$. The depth on this curve is $c_4\vartheta^4+O(\vartheta^5)$ with $c_4>0$. Let $j$ be the Jacobi field along $\gamma$ with $j(0)=0$, $j'(0)=k_1$; it vanishes at $x$. Let $\theta_y,\theta_x$ be the expansions along $\gamma$ of the light cones of $y$ and of $x$. We put
+\begin{equation}\label{mu}
+q=\frac{4\sqrt2}3\int_0^L\frac{|j(s)|}{\sqrt{\theta_y(s)-\theta_x(s)}}\dd s,\qquad d\mu_x=q^{-9/7}\,c_4^{15/14}\dd t,
+\end{equation}
+where $C_x$ is run through with the velocity $W$ defined by $\ip WX=\vol(k_0,k_1,k_2,X)$. This does not depend on the choices that are left in $k(\vartheta)$: under $\vartheta\to c\vartheta$ the powers of $c$ are $-\frac97+\frac{30}7-\frac{21}7=0$, under $k\to\nu k$ those of $\nu$ are $\frac{27}{14}+\frac{15}{14}-3=0$, and changes of higher order, $\vartheta\to\vartheta+O(\vartheta^2)$ and $k\to(1+O(\vartheta))k$, alter neither $W$ nor $q$ nor $c_4$.
+\begin{theorem}\label{T}
+Let $x\in N$, $\phi\in C_c^\infty(N)$, and suppose that every point of $\partial J^-(x)\cap\supp\phi$ other than $x$ is regular or a simple cusp. Let $f$ be admissible. Then for $\rho\to\infty$
+\begin{equation}\label{law}
+B^f_\rho\phi(x)=\rho^{3/14}\;\frac J7\,c_1M(\tfrac97)\int_{C_x}\phi\dd\mu_x+\bigl(\Box-\tfrac12R\bigr)\phi(x)+o(1).
+\end{equation}
+\end{theorem}
+Here $J$ is the number defined in \cite[Section 5]{C1}. It satisfies $0.82\le J\le3.88$; this enclosure is computer-assisted (interval arithmetic). In floating point $J=2.3659$. For four layers the coefficient is $\frac J7\cdot\frac4{\sqrt6}\Gamma(\frac97)\frac{22}{343}=0.032$. A term $\rho^{1/14}$, which one could expect, is absent because of the reflection symmetry of the cusp. The exponent $\frac3{14}$ was known: for the mean action of one curved spacetime with four layers it is in \cite{K}, and for the operator with four layers and one lens the law is in \cite{C1}.
+
+Together the two theorems give an alternative.
+\begin{corollary}\label{alt}
+Let $f$ be admissible.
+\begin{itemize}\itemsep0pt
+\item[(a)] If $B^f_\rho\phi=0$ has no solution $e^{\gamma t}$, $\gamma>0$, in flat space, in particular if $f$ is stable, then in the situation of Theorem~\ref{T} $B^f_\rho\phi(x)\to+\infty$ like $\rho^{3/14}$ for every $\phi\ge0$ that is positive at some simple cusp of $x$.
+\item[(b)] $B^f_\rho\phi(x)\to(\Box-\frac12R)\phi(x)$ holds in all situations of Theorem~\ref{T} if and only if $M(\frac97)=0$. All these kernels have the growing solutions of Theorem~\ref{S}(b). With finitely many layers one needs at least five, and the kernel with five layers is unique:
+\begin{equation}\label{five}
+f_5(s)=\Bigl(1-\frac{151}9s+\frac{247}9s^2-\frac{32}3s^3+\frac{28}{27}s^4\Bigr)e^{-s},\quad c_1=-\frac{24}{\sqrt6},\quad c_0=\frac{16}{3\sqrt6}.
+\end{equation}
+That an operator with five layers is never stable is a theorem of Umemoto \cite{U}.
+\item[(c)] The divergence in (a) persists under small changes. If $y_0$ is a simple cusp of $x_0$ with only one null geodesic from $y_0$ to $x_0$, there is a neighbourhood $O$ of $y_0$ such that for every $\phi\in C_c^\infty(O)$ with $\phi\ge0$, $\phi(y_0)>0$ the divergence in (a) holds for all $x$ in a neighbourhood of $x_0$ and for all metrics close to $g$ in the fine $C^\infty$ topology.
+\end{itemize}
+\end{corollary}
+For (a) it is not needed that the kernel scales with $\rho$.
+\begin{theorem}\label{nos}
+For $\rho\ge1$ let
+\begin{equation}\label{fam}
+B_\rho\phi(x)=a_\rho\phi(x)+\int_{J^-(x)}\phi(y)K_\rho(V(y,x))\dd\vol(y),\qquad a_\rho\in\R,
+\end{equation}
+with real functions $K_\rho\in C^1(0,\infty)$, $|K_\rho|+v|K_\rho'|\le C_\rho(1+v)^{-5}$, and let $B_\rho e^{\gamma t}=G_\rho(\gamma^2)e^{\gamma t}$ in Minkowski space, $\gamma>0$. Suppose that
+\begin{itemize}\itemsep0pt
+\item[(i)] $G_\rho(P)=-P+o(P)$ for $P\to0$, and $G_\rho$ has no zero on $(0,\infty)$, for every $\rho$;
+\item[(ii)] $G_\rho(P)\to-P$ for $\rho\to\infty$, for each $P>0$;
+\item[(iii)] $\sup_\rho\int_0^\infty v^{3/2}|K_\rho'(v)|\dd v<\infty$.
+\end{itemize}
+Then $\int_0^\infty v^{z-1}K_\rho(v)\dd v\to+\infty$ for every $z\in(1,\frac32)$. If every point of $\partial J^-(x)\cap\supp\phi$ is regular or a simple cusp, $x\notin\supp\phi$, $\phi\ge0$, and $\phi>0$ at some simple cusp, then $B_\rho\phi(x)\to+\infty$.
+\end{theorem}
+Condition (iii) is used only for the last statement. For $K_\rho=c_1\rho^{3/2}f(\rho\,\cdot)$ it holds, since the integral does not depend on $\rho$.
+
+For the theorem of Umemoto on five layers there is a second proof in \cite{C3}. Umemoto also proved \cite{U} that for a stable operator the values of the symbol at the two ends of the half line do not have opposite signs; for \eqref{five} this shows the growing solution at once, since $g(Z)=-Z+o(Z)$ at $0$ and $g(\infty)=c_0>0$. Operators with six layers can be stable \cite{Ka,Kh,Kh2,U}; to them, also to the four-dimensional operator of \cite[Theorem~2]{Kh2} whose weights come from a causal graph, Corollary~\ref{alt}(a) applies. An explicit spacetime with simple cusps, Ricci flat near them, is given in \cite{C1}. The coefficient of a stable operator cannot be made small either: if $G(P)=-P+o(P)$ for $P\to0$, $-G(P)\ge(1-\eps)P$ for $P\le\La$ and $G\le0$ on $(0,\infty)$, then \eqref{sum}, written for $G$, gives a coefficient $\int_0^\infty v^{2/7}K(v)\dd v\ge\frac73(1-\eps)\,\kappa(\frac97)\,\La^{3/7}$ with $\kappa(\frac97)=0.0247$. So for an operator without growing solutions that is close to $\Box$ down to a length $\ell_k=\La^{-1/2}$ the leading term at a cusp is, by hand, at least of the size $(L/\ell_k)^{6/7}\phi/L^2$, up to a factor that depends on the shape; $L$ is the distance to the focus.
+
+\subsection*{A focus at which every kernel fails}
+\begin{theorem}\label{F}
+There are a globally hyperbolic spacetime with $R=0$ whose Ricci tensor is that of null dust of density $\ge0$, a point $x_0$, a smooth curve $m\mapsto y(m)$ on $\partial J^-(x_0)$, a neighbourhood $O$ of $y(0)$ with $x_0\notin\overline O$, and a number $C>0$, such that for \emph{every} admissible kernel $f$ and all $\phi\in C_c^\infty(O)$
+\begin{equation}\label{wrong}
+\lim_{\rho\to\infty}B^f_\rho\phi(x_0)=C\int\phi(y(m))\dd m,\qquad\text{while }(\Box-\tfrac12R)\phi(x_0)=0 .
+\end{equation}
+$C$ does not depend on $f$. The same holds with $x_0$ replaced by any point near $x_0$ of a smooth timelike hypersurface through $x_0$, with $C$ and the curve depending on the point. The same limit holds for every family \eqref{fam} with $a_\rho\in\R$, $K_\rho\in C^1[0,\infty)$, $K_\rho(\infty)=0$ that tends to $\Box\phi$ in Minkowski space for all $\phi\in C_c^\infty(\R^4)$, if $\sup_\rho\int_0^1v^{3/2}|K_\rho'(v)|\dd v<\infty$ and $\int_{v_0}^\infty|K'_\rho(v)|\dd v\to0$ for each $v_0>0$.
+\end{theorem}
+The reason fits in one sentence: $\Box\phi(x)$ is itself the coefficient of $v^{3/2}\ln(1/v)$ in the volume of the flat shell $\{V<v\}$ below $x$, and a sextic focus produces the same term far away from $x$; so no kernel of the class in the theorem can keep the one and drop the other. That a logarithm leaves a finite term although the pure power is killed was noted before in \cite{K}, pull request 184. The points $x$ for which this was shown form a set of measure zero, and in a generic metric we do not expect them.
+
+\subsection*{Smeared operators on a single sprinkling}
+Let $f(s)=e^{-s}\sum_jb_js^j/j!$ be admissible. Sorkin's smeared operator with the nonlocality length $\ell_k>\ell$, for $\rho_k=\ell_k^{-4}$ and $\eps=\rho_k/\rho$, is the random variable
+\begin{equation}\label{smop}
+\mathcal B\phi(x)=\sqrt{\rho_k}\Bigl[c_0\phi(x)+c_1\eps\sum_{y<x}\phi(y)F_\eps(n(y,x))\Bigr],\qquad F_\eps(n)=\sum_jb_j\binom nj\eps^j(1-\eps)^{n-j},
+\end{equation}
+where $n(y,x)$ is the number of points of the sprinkling strictly between $y$ and $x$. For four layers it is the operator of \cite{S,BD}.
+\begin{theorem}\label{Sm}
+(a) $\E\,\mathcal B\phi(x)=B^f_{\rho_k}\phi(x)$ for every $\rho>\rho_k$. (b) $\Var\mathcal B\phi(x)\le C\rho_k^3(1+\rho_k)^2/\rho$ with $C=C(\phi,f,x)$. So if $\rho_k\to\infty$ and $\rho_k^5/\rho\to0$, the limits in Theorem~\ref{T}, Corollary~\ref{alt} and Theorem~\ref{F} hold for $\mathcal B\phi(x)$ in $L^2$ over the sprinklings, with $\rho_k$ in place of $\rho$ (in \eqref{law} after division by $\rho_k^{3/14}$ if $M(\frac97)\ne0$).
+\end{theorem}
+In particular, at a fixed nonlocality length the mean is finite and does not depend on $\rho$, and for $\ell_k$ much smaller than the distance $L$ to the focus the term of Theorem~\ref{T} is still there, by hand of the size $\phi L^{-2}(L/\ell_k)^{6/7}$ up to a factor that depends on the shape.
+
+\subsection*{What this means, and what it does not mean}
+A point $x$ is compared with all points close to its past light cone, most of them far away. The layers are chosen such that these distant contributions cancel in the mean. The cancellation works where the cone is smooth or crosses itself \cite{BBD,C2}. At a cusp a remainder survives. It can be removed by one more condition on the layers, but the flat operator then has a solution that grows like $e^{\gamma t}$ on the scale of the discreteness (or of $\ell_k$).
+\begin{itemize}\itemsep1pt
+\item This is not a statement that causal set theory is wrong. It concerns the mean of one class of operators, and smeared operators in mean square, for smooth fields of compact support. Nothing is said about dynamics or about a quantum theory.
+\item The class is: one function of the interval volume $V(y,x)$, as in Definition~\ref{adm} or in \eqref{fam}, in dimension four. Operators that see more of the order inside the interval, or an additional structure, are not covered. The local operator of Bogu\~n\'a and Krioukov \cite{BK} is an example. An additional term on the light cone, as in \cite{SA}, does not help if it is written with the volume, see Remark~\ref{lcterm}.
+\item For regions smaller than the distance to the first caustic nothing changes, and at finite density nothing is infinite.
+\item ``Growing solution'' refers to exponentials of the averaged operator in flat space. We make no other claim on evolution. The implication goes in one direction only. An unstable operator need not have the right limit at cusps: four layers are neither stable nor have this limit.
+\item Theorem~\ref{F} is about special points of a special spacetime. We do not know whether a kernel with $M(\frac97)=0$ converges for almost every $x$ in every spacetime, or in the sense of distributions.
+\item For the action we prove nothing here. For one curved spacetime with four layers its divergence is due to \cite{K}, for some vacuum regions see \cite{C1}.
+\end{itemize}
+
+\subsection*{Earlier work}
+\emph{Flat space.} The family of operators, the conditions \eqref{cond} for finitely many layers, the symbol $g$ and the notion of stability are from \cite{ASS}. Kaneko found stable operators with six and more layers numerically \cite{Ka}, Khedayr gave a proof for an explicit one \cite{Kh}, and Umemoto proved that five layers are never enough \cite{U}. For dimensions six to eleven see \cite{Kh2}. The identity \eqref{sum} for finitely many layers is due to Khedayr \cite{Kh2} in another form, and the structure behind it was stated before in \cite{U3} and, for special kernels, in \cite{Ka}; see the text after Theorem~\ref{S}. Other sum rules are in \cite{U}, for the spectral function of $g$; they belong to $z=1$ and to $z\le0$. The sum rule in \cite{Cl} concerns $-1/g$.
+
+\emph{Curved space.} The limit $\Box-\frac12R$ is due to \cite{BD,BBD}, for the family near $x$ to \cite{Be}. For regular points, with any number of sheets, see \cite{C2}. The limit is used for operators of higher order in the curvature in \cite{BEP}. That caustics are the open difficulty was said in \cite{BBD} and in the review \cite{Su}, and by Machet and Wang \cite{MW} for a count of horizon molecules.
+
+\emph{Cusps.} For the \emph{action} the exponent $\frac3{14}$ was found before us: pull request 164 (13 October 2026) of the public repository \cite{K} has a written proof that in one explicit curved spacetime with four layers the mean action behaves like $-D\rho^{3/14}$, $D>0$. For the operator with four layers and for one lens the law is in \cite{C1}; a remark there extends it to kernels that are a polynomial times $e^{-s}$, that is to finitely many layers. The same repository notes (pull request 184, \texttt{geometric-critical-trace.md}) that a primitive $v^b\ln v$ ``supplies a finite term although $v^b$ is killed''. This is the mechanism behind Theorem~\ref{F}; we use it at a caustic and for all kernels at once. It also contains a no-go statement for local repairs of the action in another situation (\texttt{null-closure-audit.md}). That one more condition on the layers can remove a divergent term is not a new idea either: according to its abstract, a preprint of Ma \cite{Ma} removes in this way a logarithm in the mean action of flat causal diamonds in dimension four. The generic singularities of light cones and their caustics are classical, see \cite{AGV,FS,HKP,Lo,EN}, and for horizons \cite{GR}. What we searched and what we did not is listed in Section~\ref{search}.
+
+\section{Kernels in flat space}\label{flat}
+Write $\mathsf c=\pi/24$, so that $V=\mathsf c\,\tau^4$ in Minkowski space, with $\tau$ the proper time between $y$ and $x$.
+\begin{lemma}\label{mellin}
+Let $f$ be a kernel with $M(\frac32)=0$. Let $\psi$ be bounded with compact support and
+\[N(v)=\int_{\{0<V(\cdot,x)<v\}}\psi\dd\vol=\sum_ia_iv^{z_i}+\beta\,v^{3/2}\ln\tfrac1v+o(v^{3/2})\quad(v\to0),\qquad 0<z_i\le\tfrac32 .\]
+Then $\rho^{3/2}\int\psi f(\rho V)=\sum_ia_iz_iM(z_i)\rho^{3/2-z_i}-\frac32\beta M'(\frac32)+o(1)$.
+\end{lemma}
+\begin{proof}
+$\int\psi f(\rho V)=-\rho\int_0^\infty f'(\rho v)N(v)\dd v$, and $N$ is bounded. We have $-\rho\int f'(\rho v)v^z\dd v=\rho^{-z}zM(z)$ and
+\[\begin{aligned}-\rho\int_0^\infty f'(\rho v)v^{3/2}\ln\tfrac1v\dd v&=\rho^{-3/2}\Bigl[\tfrac32M(\tfrac32)\ln\rho+\int_0^\infty f'(s)s^{3/2}\ln s\dd s\Bigr]\\&=-\rho^{-3/2}\bigl[\tfrac32M'(\tfrac32)+M(\tfrac32)\bigr].\end{aligned}\]
+Replacing the integrals over $(0,\infty)$ by integrals over $(0,v_0)$ costs $O(\rho^{-5})$, and $\rho\int|f'(\rho v)|\,o(v^{3/2})\dd v=o(\rho^{-3/2})$.
+\end{proof}
+\begin{lemma}\label{char}
+A kernel is admissible if and only if \eqref{cond} holds. If $f$ is admissible and $\phi$ has support in a small ball around $x\in N$, then $B^f_\rho\phi(x)\to(\Box-\frac12R)\phi(x)$.
+\end{lemma}
+\begin{proof}
+Let $\phi$ have support near a point $y\ne x$ of the flat cone of $x$, away from $x$. There $\tau^2$ is a coordinate, so $N(v)=a_1v^{1/2}+a_2v+a_3v^{3/2}+O(v^2)$, and $(a_1,a_2,a_3)$ takes all values in $\R^3$. By the proof of Lemma~\ref{mellin}, which does not need $M(\frac32)=0$ if there is no logarithm, the limit is $0$ for all these $\phi$ if and only if $M$ vanishes at $\frac12$, $1$ and $\frac32$. For general $\phi$ we use the proof of \cite[Lemma 8]{C2} with $M$ in place of $\Gamma P$. It uses two facts. For smooth $h$ on $[0,1]$ the integral $\int_0^1h(e)(1-e)^{1/2}f(\mu e^2)\dd e$ is $O((1+\mu)^{-2})$; this follows from the three zeros and the decay of $f$. And the terms of $\phi$ of order $j=0,1,2$ at $x$ contribute $K_j(\rho\mathsf c)^{-1-j/4}$, where $K_j$ is the value at $z=1+\frac j4$ of $\frac14M(z)\int_0^1\frac12(1-e)^{1/2}g_j(e)e^{-2z}\dd e$, continued analytically. Here $g_0=4\pi\phi(x)$ and $g_2=4\pi(Q_{00}+\frac13(1-e)\sum Q_{ii})$ for the quadratic part $Q$ of $\phi$. We have $\int_0^1(1-e)^{1/2}e^{-2z}\dd e=\Gamma(\frac32)\Gamma(1-2z)/\Gamma(\frac52-2z)$, and $g_1$ is constant. So $K_1=0$, because $1/\Gamma(\frac52-2z)$ vanishes at $z=\frac54$. In $K_0$ and $K_2$ the simple pole of $\Gamma(1-2z)$ meets the zero of $M$. So $K_0$ and $K_2$ are proportional to $M'(1)\phi(x)$ and to $M'(\frac32)\Box\phi(x)$ with universal factors. For four layers $M'(1)=\frac13$ and $M'(\frac32)=-\frac{\sqrt\pi}3$, and the limit is $\Box\phi$. This gives \eqref{cond}. For finitely many layers the last statement is \cite{Be}. In general, in the variable $\tilde\xi$ of \cite[Section 5]{C2}, in which $V=\mathsf c\,\tau^4$, the curved integral is the flat one with another function, and the proof of \cite[Section 6, near part]{C2} applies.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{S}]
+We prove \eqref{sum} for a pair $(a,K)$ with $K\in C^1(0,\infty)$, $|K|+v|K'|\le C(1+v)^{-5}$, the operator $B\phi(x)=a\phi(x)+\int_{J^-(x)}\phi K(V)\dd\vol$ and its values $Be^{\gamma t}=G(\gamma^2)e^{\gamma t}$ in Minkowski space, under the only assumption that $G(P)=-P+o(P)$ for $P\to0$:
+\begin{equation}\label{sumG}
+\int_0^\infty v^{z-1}K(v)\dd v=\kappa(z)\int_0^\infty(-G(P))P^{1-2z}\dd P,\qquad1<z<\tfrac32 .
+\end{equation}
+Then we take $a=c_0$, $K=c_1f$ and $\rho=1$. Over the hyperboloid of proper time $s$ the integral of $e^{-\gamma\xi^0}$ is $4\pi s^3\int_0^\infty\sinh^2\!u\,e^{-\gamma s\cosh u}\dd u=4\pi s^2K_1(\gamma s)/\gamma$. So \eqref{g} holds for \eqref{B} by scaling, and
+\begin{equation}\label{gK}
+G(P)=a+\frac{4\pi}P\int_0^\infty s\,K(\mathsf cs^4)\,xK_1(x)\dd s,\qquad x=\sqrt P\,s .
+\end{equation}
+
+\emph{A function of one sign.} Let $\gamma_E$ be Euler's constant and
+\[h(x)=xK_1(x)-1-\tfrac{x^2}2\bigl(\ln\tfrac x2+\gamma_E-\tfrac12\bigr),\qquad k(x)=K_0(x)+\ln\tfrac x2+\gamma_E .\]
+Then $h'=-xk$, $k'=(1-xK_1)/x$ and $(1-xK_1)'=xK_0>0$, and $h$, $k$, $1-xK_1$ vanish at $0$. So $k>0$ and $h<0$ on $(0,\infty)$. Moreover $h=O(x^4(1+|\ln x|))$ for $x\le1$ and $h=O(x^2(1+\ln x))$ for $x\ge1$. For $-1<t<0$ three partial integrations without boundary terms and $\int_0^\infty x^{2t+1}K_0\dd x=2^{2t}\Gamma(t+1)^2$ give
+\begin{equation}\label{hint}\int_0^\infty x^{2t-3}(-h(x))\dd x=\frac{2^{2t}\,\Gamma(t+1)^2}{(2-2t)(2t)^2}=\frac{2^{2t-3}\,\Gamma(t)^2}{1-t}>0 .\end{equation}
+
+\emph{The identity.} Insert $xK_1=1+\frac{x^2}2(\ln\frac x2+\gamma_E-\frac12)+h$ into \eqref{gK}. The first two terms give $a+\alpha P^{-1}+\beta\ln P+\beta'$ with $\alpha=4\pi\int_0^\infty sK(\mathsf cs^4)\dd s$ and $\beta=\pi\int_0^\infty s^3K(\mathsf cs^4)\dd s$, and $h$ gives $O(P(1+|\ln P|))$. Since $G(P)\to0$ for $P\to0$, we have $\alpha=\beta=0$ and $a+\beta'=0$. So for all $P>0$
+\[G(P)=\frac{4\pi}P\int_0^\infty s\,K(\mathsf cs^4)\,h(\sqrt P\,s)\dd s .\]
+Put $t=2-2z\in(-1,0)$. With $P=x^2/s^2$ we have $P^{t-2}\dd P=2x^{2t-3}s^{2-2t}\dd x$, and $\int_0^\infty s^{4z-1}K(\mathsf cs^4)\dd s=\frac14\mathsf c^{-z}\int_0^\infty v^{z-1}K\dd v$. By the bounds for $h$ and $K$ Fubini's theorem applies:
+\[\int_0^\infty(-G)P^{t-1}\dd P=8\pi\int_0^\infty x^{2t-3}(-h)\dd x\int_0^\infty s^{3-2t}K(\mathsf cs^4)\dd s=\frac{\pi\,2^{2t-2}\,\Gamma(t)^2}{1-t}\,\mathsf c^{-z}\int_0^\infty v^{z-1}K\dd v .\]
+This is \eqref{sumG}.
+
+\emph{Admissible kernels.} We have to show $g(Z)=-Z+o(Z)$. Insert $K_1(x)=\frac1x+\frac x2\ln x+a_1x+\frac{x^3}{16}\ln x+a_3x^3+O(x^5(1+|\ln x|))$, valid for all $x>0$, into \eqref{gK} with $a=c_0$, $K=c_1f$. The integrals of $s$, $s^3$, $s^5$ against $f(\mathsf cs^4)$ are multiples of $M(\frac12),M(1),M(\frac32)$ and vanish. The integral of $s^3\ln s$ gives $\frac\pi{8\mathsf c}c_1M'(1)=3c_1M'(1)=-c_0$, and that of $s^5\ln s$ gives $\frac\pi{64}\mathsf c^{-3/2}c_1M'(\frac32)Z=-Z$, by \eqref{cond}. The rest is $O(Z^2(1+|\ln Z|))$.
+
+\emph{Conclusions.} $g$ is real and continuous on $(0,\infty)$ and negative near $0$. Without a zero it is negative everywhere, and the integral in \eqref{sum} is positive. If $c_1M(z)\le0$ for one $z$, then $g$ takes positive values and so changes its sign at some $Z_0>0$. For $\gamma>0$ and real $k$ the integral of $e^{-\gamma\xi^0-ik\cdot\xi}$ over a hyperboloid converges absolutely and is analytic in $(\gamma,k)$. For imaginary $k=iq$ with $|q|<\gamma$ it is, by Lorentz invariance, the integral of $e^{-\gamma'\xi^0}$ with $\gamma'^2=\gamma^2-|q|^2$. So in general it depends on $\gamma^2+|k|^2$ only, and $B^f_\rho e^{\gamma t+ik\cdot x}=\sqrt\rho\,g\bigl((\gamma^2+|k|^2)/\sqrt\rho\bigr)e^{\gamma t+ik\cdot x}$. This proves (b).
+\end{proof}
+
+\section{Simple cusps}\label{cusps}
+Let $(y_0,x)$ be a pair with $y_0\in\partial J^-(x)$, and let $\gamma$ be a null geodesic from $y_0$ to $x$ along which $x$ is conjugate to $y_0$ with multiplicity one. No interior point of $\gamma$ is conjugate to $y_0$ or to $x$, since otherwise $y_0\ll x$. Let $\Sigma$ be a hypersurface that crosses $\gamma$ between its ends, with coordinates $(\xi,h)$, $\xi\in\R^2$, $\partial_h$ future directed and causal, and $\gamma\cap\Sigma=\{\xi=0,h=0\}$. For $y$ near $y_0$ the sheets near $\gamma$ of $\partial J^-(x)$ and of $\partial J^+(y)$ meet $\Sigma$ in smooth graphs $h=h_x(\xi)$ and $h=h_y(\xi)$. Put
+\begin{equation}\label{D}D(\xi;y)=h_x(\xi)-h_y(\xi).\end{equation}
+There is a causal curve from $y$ to $x$ near $\gamma$ if and only if $\sup_\xi D(\xi;y)\ge0$. We have $D(\cdot;y_0)\le0$ with equality only at $\xi=0$, and the Hessian there has rank one.
+\begin{definition}\label{cuspdef}
+The singularity is \emph{of type $A_3$} if $D(\xi;y_0)=-u(\xi)(\theta^4+\eta^2)$ in some coordinates $(\theta,\eta)$ near $\xi=0$, with a smooth $u>0$.
+\end{definition}
+Let $\Sigma_r$ be a smooth family of such hypersurfaces. Both graphs satisfy the same equation $\partial_rh=F(r,\xi,h,\partial_\xi h)$, because they are null and their conormals are transversal to $dr$. So the difference $D_r$ satisfies a linear equation $\partial_rD_r=Y\cdot\partial_\xi D_r+aD_r$ with smooth coefficients, and
+\begin{equation}\label{trans}
+D_{r'}\circ\Phi=m\,D_r\quad\text{with a diffeomorphism $\Phi$ and a function $m>0$, both smooth in all variables.}
+\end{equation}
+Hence the type does not depend on $\Sigma$.
+\begin{lemma}\label{unfold}
+At a point of type $A_3$, for $(\xi,y)$ near $(0,y_0)$,
+\begin{equation}\label{nf}
+D=u\,(\tau-\theta^4-a\theta^2-b\theta-\eta^2),\qquad u>0,
+\end{equation}
+where $(\theta,\eta)$ are coordinates of $\xi$ that depend smoothly on $y$, and $\tau,a,b$ are smooth functions of $y$ that vanish at $y_0$ and have \emph{linearly independent differentials} there. The functions $\tau,a,b$ are the same for all $\Sigma_r$.
+\end{lemma}
+\begin{proof}
+By the splitting lemma with parameters $D=-\eta^2+p(\vartheta;y)$. By the preparation theorem of Malgrange $p$ is a negative smooth function times a polynomial $\vartheta^4+\dots$ whose coefficients are smooth in $y$. A shift of $\vartheta$ removes the cubic term, and $\eta$ is divided by the square root of the unit. This is \eqref{nf}; the last statement follows from \eqref{trans}.
+
+Let $\Xi(\xi)=d_yD(\xi;y_0)=-d_yh_y(\xi)$. The function $y'\mapsto h_{y_0}(\xi)-h_{y'}(\xi)$ vanishes at $y_0$, and its zero set is the past light cone of the point $(\xi,h_{y_0}(\xi))$ of $\Sigma$. So $\Xi(\xi)$ is a non-zero null covector for \emph{every} $\xi$ near $0$. It is a multiple of the covector of the null geodesic from $y_0$ to this point, whose direction depends on $\xi$ with injective differential, since $y_0$ has no conjugate point on $\Sigma$. On the curve $\eta=0$ we get from \eqref{nf}
+\[\Xi/u=d\tau-\theta\dd b-\theta^2da+O(\theta^3)=:c_0'+c_1'\theta+c_2'\theta^2+O(\theta^3).\]
+This is null for all $\theta$. So $\ip{c_0'}{c_0'}=0$, $\ip{c_0'}{c_1'}=0$ and $\ip{c_1'}{c_1'}+2\ip{c_0'}{c_2'}=0$. Since the direction moves with $\theta$, $c_1'$ is not a multiple of $c_0'$. A covector orthogonal to a null covector and not proportional to it is spacelike. So $\ip{c_0'}{c_2'}\ne0$. If $Ac_0'+Bc_1'+Cc_2'=0$, the product with $c_0'$ gives $C=0$, and then $A=B=0$.
+\end{proof}
+So there is a smooth function $m$ such that $(\tau,a,b,m)$ are coordinates near $y_0$, and the cusps near $y_0$ form the curve $\tau=a=b=0$. No genericity of the metric is used: moving $y$ alone always unfolds the cusp. The function $D$ is also smooth in $x$ and in the metric. So the equations $\tau=a=b=0$ can be solved near $y_0$ for $x'$ near $x$ and for metrics close to $g$; if $\gamma$ is the only null geodesic from $y_0$ to $x$, compactness of the causal intervals excludes other causal curves. This proves the first half of Corollary~\ref{alt}(c).
+
+\section{The volume near a simple cusp}\label{volume}
+We give $\theta,\eta,a,b,\tau$ the weights $1,2,2,3,4$ and put
+\[\begin{gathered}P(\theta)=\theta^4+a\theta^2+b\theta,\quad t=\tau-\min P,\quad\la=(a^6+b^4)^{1/12},\quad l=\max(\la,t^{1/4}),\\G(\tau,a,b)=\int_\R(\tau-P(\theta))_+^{3/2}\dd\theta .\end{gathered}\]
+$G$ has weight $7$. Each point with $t\ge0$, $l>0$ is $(l^4\hat\tau,l^2\hat a,l^3\hat b)$ with a point $n=(\hat\tau,\hat a,\hat b)$ of the compact surface $\mathcal N=\{l=1\}$. Let $V_\gamma(y)$ be the volume of the part of $J^+(y)\cap J^-(x)$ in the tube around $\gamma$. All constants below are uniform in $m$.
+\begin{lemma}\label{two}
+Near $y_0$ we have $V_\gamma\ge cG$ and
+\begin{equation}\label{V01}V_\gamma=V_0+V_1+O(l^{7+11/6}),\qquad V_0=k(m)\,G,\quad V_1=l^8g_1(n,m),\end{equation}
+with a smooth $k>0$ and with $V_1$ \emph{odd under} $b\to-b$. On $\mathcal N$, $V_0$ is of class $C^{1,5/6}$ and $V_1$ of class $C^{0,5/6}$.
+\end{lemma}
+\begin{proof}
+\emph{The middle part.} By \eqref{trans} the volume between two fixed sections is $\int\mathcal W(\xi,D(\xi;y);y)\dd\xi$, where $\mathcal W(\xi,D)$ is $D_+$ times a smooth positive function. With $\theta=l\hat\theta$ and $\eta=l^2\hat\eta$ we have $D=l^4uE_0$, $E_0=\hat\tau-\hat P(\hat\theta)-\hat\eta^2$, where $\hat P$ has the coefficients $\hat a,\hat b$. So this part is $l^7H_0(l;n,m)$ with
+\begin{equation}\label{H0}H_0=\int S_0\cdot(E_0)_+\dd\hat\theta\dd\hat\eta,\qquad S_0\text{ a smooth function of }l\hat\theta,\ l^2\hat\eta,\ l^4\hat\tau,\ l^2\hat a,\ l^3\hat b,\ m,\ l^4E_0 .\end{equation}
+
+\emph{The end $y$.} Let $k_0,e_1,e_2,\bar k$ be a frame at $y$, smooth in $y$, with $k_0,\bar k$ null, $\ip{k_0}{\bar k}=-1$, and the other products as usual. In the coordinates $\exp_y(rk_0+\zeta'+v\bar k)$ the set $J^+(y)$ is $\{v\ge|\zeta'|^2/2r\}$. We take $\Sigma=\{r=r_1\}$ with a small fixed $r_1$ and $\xi=\zeta'$. If $\{v=w(\xi)\}$ is $\partial J^-(x)\cap\Sigma$, then $D(\xi)=w(\xi)-|\xi|^2/2r_1$. Let $r\le\frac12r_1$. A point $(r,\zeta',v)$ is joined to $x$ by a causal curve in the tube if and only if it is in the past of one of the points $(r_1,\xi,w(\xi))$. This means $v\le\mathcal K(r,\zeta';\xi,w(\xi))$, where $\{v=\mathcal K(\cdot\,;\xi,h)\}$ is the past light cone of $(r_1,\xi,h)$, a smooth graph for $0\le r\le\frac12r_1$. We put $\zeta'=(r/r_1)\zeta$. The function
+\[\frac{r|\zeta|^2}{2r_1^2}-\mathcal K\bigl(r,\tfrac r{r_1}\zeta;\xi,\tfrac{|\xi|^2}{2r_1}\bigr)=:r\,\varkappa(r,\zeta,\xi)\]
+is smooth and vanishes at $r=0$, because the point $(r_1,\xi,|\xi|^2/2r_1)$ lies on the light cone of $y$; so $\varkappa$ is smooth. For the same reason $\varkappa\ge0$, with equality only for $\zeta=\xi$ if $r>0$. At $r=0$ the conormal $dv-\partial_r\mathcal K\dd r-\partial_{\zeta'}\mathcal K\dd\zeta'$ is null and annihilates the vector $(1,\xi/r_1,|\xi|^2/2r_1^2)$, which gives $\varkappa(0,\zeta,\xi)=|\zeta-\xi|^2/2r_1^2$. So for small $r_1$ we have $\varkappa=\frac12\ip\Delta{Q\Delta}$ with $\Delta=(\theta,\eta)(\zeta)-(\theta,\eta)(\xi)$ and a smooth, uniformly positive definite matrix $Q=Q(r,\zeta,\xi;y)$. The volume of the part $r\le\frac12r_1$ is therefore
+\begin{equation}\label{end}
+\int_0^{r_1/2}\frac{r^2}{r_1^2}\dd r\int d\zeta\int_0^{D_r(\zeta)_+}(\text{smooth})\dd v',\qquad D_r(\zeta)=\sup_\xi\bigl[\mu\,D(\xi)-r\varkappa(r,\zeta,\xi)\bigr],
+\end{equation}
+where $\mu=\mu(r,\zeta,\xi,D(\xi))>0$ is smooth.
+
+\emph{Slices with $r\ge\La l^2$.} Put $\nu=l/\sqrt r\le\La^{-1/2}$ and write $\theta(\zeta)=l\hat\theta$, $\eta(\zeta)=l^2r^{-1/2}\omega$ and $\Delta=l^2r^{-1/2}(e_1,e_2)$. Then $\theta(\xi)=l(\hat\theta-\nu e_1)$, $\eta(\xi)=l^2\hat\eta$ with $e_2=\omega-\sqrt r\,\hat\eta$, and $r\varkappa=l^4\cdot\frac12\ip e{Qe}$. So $D_r=l^4E$ with
+\begin{equation}\label{E}
+\begin{gathered}E(\hat\theta,\omega)=\sup_{e_1,\hat\eta}\Bigl[\mu u\bigl(\hat\tau-\hat P(\hat\theta-\nu e_1)-\hat\eta^2\bigr)-\tfrac12\ip e{Qe}\Bigr],\\e=(e_1,\,\omega-\sqrt r\,\hat\eta),\qquad d\zeta=l^3r^{-1/2}(\text{smooth})\dd\hat\theta\dd\omega .\end{gathered}
+\end{equation}
+All coefficients are smooth functions of $\sqrt r$, $m$ and of the products $l\hat\theta$, $l\nu\omega$, $l\nu e_1$, $l^2\hat\eta$, $l^4\hat\tau$, $l^2\hat a$, $l^3\hat b$. Where the bracket is $\ge0$ all variables stay in a fixed box. At $\nu=l=0$ its Hessian in $(e_1,\hat\eta)$ is negative definite, uniformly in $r$. So for $\La$ large and $l$ small the bracket is strictly concave in the box, the maximum is unique and non-degenerate, and near $\{E\ge0\}$ the function $E$ is smooth in $(\hat\theta,\omega)$ and in the parameters $(\nu,\sqrt r,l;n,m)$. At $\nu=l=0$ we have
+\begin{equation}\label{E0}E=C_1(r)\bigl(\hat\tau-\hat P(\hat\theta)\bigr)-C_2(r)\,\omega^2,\qquad C_1,C_2>0 .\end{equation}
+The slice contributes $l^7r^{3/2}r_1^{-2}H(\nu,\sqrt r,l;n,m)\dd r$ with $H=\int S\cdot E_+\dd\hat\theta\dd\omega$, $S$ smooth.
+
+\emph{Expansion to first order.} $H$ is of class $C^1$ in the parameters, and its gradient is an integral of a smooth function over $\{E>0\}$. If the parameters are changed by an amount $d$, the gradient changes by at most $Cd+C|\{|E_*|\le Cd\}|$, where $E_*$ is one of the two functions $E$. Let $E_*$ be of the form \eqref{E0} with $n\in\mathcal N$. For fixed $\hat\theta$ the set $\{|E_*|\le d\}$ has a length in $\omega$ of at most $C\min(\sqrt d,d|A|^{-1/2})$, $A=\hat\tau-\hat P(\hat\theta)$. $A$ is a quartic polynomial with the leading coefficient $-1$ and without cubic term. Its four roots do not all coincide, because $n\in\mathcal N$. So $|\{\hat\theta:|A|\le d\}|\le Cd^{1/3}$ uniformly in $n$, and
+\begin{equation}\label{56}|\{|E_*|\le d\}|\le Cd^{5/6}.\end{equation}
+We compare with the values at $(0,\sqrt r,0)$ and get $H=H|_0+\nu\,\partial_\nu H|_0+l\,\partial_lH|_0+O((\nu+l)^{11/6})$. The same holds for $H_0$.
+
+\emph{Slices with $r\le\La l^2$.} We have $D\le Cl^4$, and $D_r(\zeta)>0$ implies $r|\Delta|^2\le Cl^4$. So for $r\ge l^4$ the area in $\zeta$ is at most $Cl^4/r$, and these slices have together a volume of at most $C\int_{l^4}^{\La l^2}r^2\cdot\frac{l^4}r\cdot l^4\dd r\le Cl^{12}$. For $r\le l^4$ we have $v\le Cl^4$ and $|\zeta'|^2\le2rv$, and the volume is at most $Cl^{16}$.
+
+\emph{Sum.} Since $\int_0^{\La l^2}r^{3/2}(1+\nu)\dd r\le Cl^5$ and $\int_0^{r_1/2}r^{3/2}(l/\sqrt r)^{11/6}\dd r\le Cl^{11/6}$, the end part is $l^7[g_0+lg_1+O(l^{11/6})]$. The end $x$ is the same with time reversed, and by Lemma~\ref{unfold} with the same $\tau,a,b$. By \eqref{E0} and $\int(A-C\omega^2)_+\dd\omega=\mathrm{const}\cdot A_+^{3/2}$ the leading term is $k(m)G$. H\"older continuity in $n$ follows from \eqref{56} in the same way, and $V_\gamma\ge cG$ from the middle part.
+
+\emph{Parity.} The formulas for $H_0$ and $H$ make sense for negative $l$ and $\nu$. If we change the signs of $l,\nu,\hat b,\hat\theta$ and keep $\omega,e_1,\hat\eta,\hat\tau,\hat a$, all products listed after \eqref{H0} and \eqref{E} are unchanged, and so are $\hat P(\hat\theta)$ and $\hat P(\hat\theta-\nu e_1)$. So $H(-\nu,\sqrt r,-l;\hat\tau,\hat a,\hat b)=H(\nu,\sqrt r,l;\hat\tau,\hat a,-\hat b)$, and the terms of first order in $(\nu,l)$ are odd in $\hat b$.
+\end{proof}
+
+\subsection*{The edge}
+On the part $t\le\la^4$ we have $l=\la$. Put $a=\la^2\hat a$, $b=\la^3\hat b$, where $(\hat a,\hat b)$ runs through the closed curve $\Gamma=\{\hat a^6+\hat b^4=1\}$, and $t=\la^4s$. By \cite[Section 3]{C1} there is $c>0$ such that for $0<s\le c$ the set $\{\hat P<\min\hat P+s\}$ consists of small intervals around one or two non-degenerate local minima, which we call \emph{wells}. Two wells of equal depth occur only at $(\hat a,\hat b)=(-1,0)$. Let $s_i\le s$ be the height of $\la^{-4}\tau$ above the bottom of the well $i$.
+\begin{lemma}\label{edge}
+For $0<s\le c$
+\begin{equation}\label{wells}V_\gamma=\la^7\Bigl[\sum_{s_i>0}s_i^2h_i(\la,\hat a,\hat b,m,s_i)-o\Bigr],\qquad 0\le o\le C\la^5s^4,\end{equation}
+and $o=0$ if only one $s_i$ is positive. Here $h_i\ge c'>0$, the derivatives of $h_i$ in $(\hat a,\hat b,m,s_i)$ are bounded uniformly in $\la$, and $h_i=h_i^0+\la h_i^1+O(\la^2)$ in every $C^k$ norm in these variables.
+\end{lemma}
+\begin{proof}
+\emph{A remark.} Let $F(X,s)$ be smooth, $X\in\R^2$, let $F(X,0)\le0$ have a non-degenerate maximum $0$ at $X_0$, and let $\partial_sF>0$. Then $\int dX\int_0^{F_+}(\text{smooth})=s^2h(s)$ with $h$ smooth and $h(0)>0$. To see this put $X=X_0+\sqrt sY$. Then $F/s$ is smooth in $(\sqrt s,Y)$, and the integral is $s^2$ times a smooth function of $\sqrt s$, which is even, as $Y\to-Y$ shows, hence smooth in $s$. The bounds are uniform in parameters.
+
+Let $I_i$ be the set of points in the tube on causal curves from $y$ to $x$ through the well $i$ of a middle section. For the middle part of $I_i$ the remark applies to $E_0$. At the ends let $\chi$ be a smooth cutoff function, $\chi=1$ on $[0,\La]$ and $\chi=0$ on $[2\La,\infty)$.
+
+\emph{The part with $1-\chi(r/\la^2)$.} We apply the remark to \eqref{E} with the supremum over the well $i$. For $s_i=0$ we have $E\le0$, with equality only if $e=0$ and $\xi$ is the bottom of the well; by \eqref{E0} this maximum is uniformly non-degenerate. So the slice is $\la^7r^{3/2}s_i^2h(\nu,\sqrt r,\la;\cdot)$ with a smooth $h$. We expand $h$ to second order in $(\nu,\la)$. Since $\int r^{3/2}(\la^2/r)\dd r$ converges and $\int_0^{2\La\la^2}r^{3/2}\dd r=O(\la^5)$, the integral over $r$ has the form $h^0+\la h^1+O(\la^2)$, in every $C^k$ norm.
+
+\emph{The part with $\chi(r/\la^2)$.} Here we use the frame at $y$ whose first vector points to the bottom of the well, and $r=\la^2\hat r$, $\zeta''=\la^3\hat z$, $v=\la^4\hat v$. By the Gauss lemma $g_{rr}$, $g_{r\zeta}$ and $g_{rv}+1$ vanish on the axis $\zeta''=v=0$, and the first derivatives of $g_{rr}$ vanish there too. So in these coordinates $\la^{-6}g=-2d\hat r\dd\hat v+d\hat z^2+O(\la)$, smooth in $\la$, and they are normal coordinates of $\la^{-6}g$ at $y$. The sheet of $\partial J^-(x)$ that belongs to the well is $\hat v=\hat w:=\la^{-4}\sup_\xi\mathcal K(\la^2\hat r,\la^3\hat z;\xi,w(\xi))$. Let $\bar\xi$ be the transversal part of the direction from $y$ to the point $\xi$ of the section. It vanishes at the bottom of the well and is $O(\la)$ in the well. The cone of a point on the axis contains the axis, with the conormal $dv$. So $\mathcal K$, taken for points on the cone of $y$, vanishes to second order at $\bar\xi=0,\zeta''=0$, and it vanishes for $r=0$, $\zeta''=0$. It is therefore a sum of smooth functions times $r\bar\xi\bar\xi$, $\bar\xi\zeta''$ and $\zeta''\zeta''$, which are of the orders $\la^4,\la^4,\la^6$. Hence $\hat w$ is the supremum over $(\hat\theta,\hat\eta)$ of a function that is smooth in all variables including $\la$, with a negative definite Hessian. So $\hat w$ is smooth, and $\hat w(0,0)$ is $s_i$ times a positive smooth function. The proof of \cite[Theorem 3]{C2} (Lemma 1 there and the formula for the slices) applies to this smooth family of metrics and of null hypersurfaces $\{\hat v=\hat w\}$: the matrix $1-\hat r\Hess\hat w$ is positive definite for $0\le\hat r\le2\La$, because for $s_i=0$ the function $|\hat z|^2/2\hat r-\hat w$ is the minimum over $\Delta$ of a positive definite quadratic form in $(\Delta,\hat z)$, up to higher order. The result is $\la^{12}s_i^2$ times a smooth function, since $\vol_g=\la^{12}\vol_{\la^{-6}g}$.
+
+\emph{Overlap.} In the middle part $I_1$ and $I_2$ are disjoint. If a point near the end $y$ lies in both, there are points $\xi_i$ in the two wells with $r|\zeta-\xi_i|^2\le C\la^4s$, while $|\xi_1-\xi_2|\ge c\la$. So $r\le C\la^2s$. As above, the volume of this region is at most $C\int_0^{C\la^2s}r^2\cdot\frac{\la^4s}r\cdot\la^4s\dd r+C(\la^4s)^4\le C\la^{12}s^4$. The end $x$ is the same.
+\end{proof}
+
+\subsection*{The constant $k$}\label{constant}
+Let $k(\vartheta)$ be the null vector at $y_0$ with $\ip{k(\vartheta)}\cdot=(\text{positive factor})\cdot\Xi$ on the curve $\eta=0$, with $k(0)=k_0=\gamma'(0)$. With $X=\exp_{y_0}^{-1}y$ the depth is, up to terms of higher weight,
+\begin{equation}\label{depth}U(\vartheta)=-c_4\vartheta^4+\ip{k_0}X+\vartheta\ip{k_1}X+\vartheta^2\ip{k_2}X,\end{equation}
+which defines $c_4$. In a parallel frame modulo $\gamma'$ the slice at the parameter $s$ is $0\le h\le U-\frac12\ip\zeta{(K_y-K_x)\zeta}$ with the second fundamental forms $K_y,K_x$ of the two light cones. The matrix $K_y-K_x\ge0$ has the kernel $j(s)$, so its other eigenvalue is its trace $\theta_y-\theta_x$. The length along the kernel is $|j(s)|\dd\vartheta$, and $\int(U-\frac12\kappa'x^2)_+\dd x=\frac{4\sqrt2}3\kappa'^{-1/2}U^{3/2}$. So $V_0=q\int U(\vartheta)_+^{3/2}\dd\vartheta$ with $q$ from \eqref{mu}. With $\vartheta=c_4^{-1/4}\theta$, $\tau=\ip{k_0}X$, $a'=-\ip{k_2}X$, $b'=-\ip{k_1}X$ this is $V_0=q\,c_4^{-1/4}G(\tau,c_4^{-1/2}a',c_4^{-1/4}b')$. On $C_x$, run through with the velocity $W$, we have $d\vol=d\tau\dd a'\dd b'\dd t$. So for a function $\psi$ on $C_x$ and the Jacobian $\mathcal D$ of $(\tau,a,b,m)$
+\begin{equation}\label{meas}\int\psi\,\mathcal D\,k(m)^{-9/7}\dd m=\int\psi\,(q\,c_4^{-1/4})^{-9/7}c_4^{3/4}\dd t=\int_{C_x}\psi\dd\mu_x .\end{equation}
+Other choices of $e_2$ change the critical curve only by $\eta=O(\vartheta^3)$ and $c_4$ not at all.
+
+\section{The volume of a shell, and the proof of Theorem \ref{T}}\label{shell}
+\begin{lemma}\label{N}
+Let $\psi$ be smooth with small support around a simple cusp $y_0$ with a single null geodesic to $x$, and $N(v)=\int\psi\one\{0<V_\gamma<v\}\dd\vol$. Then for $v\to0$
+\begin{equation}\label{Nexp}N(v)=a_1v^{1/2}+a_2v+n_*v^{9/7}+a_3v^{3/2}+O(v^{65/42}),\qquad n_*=\tfrac J9\int_{C_x}\psi\dd\mu_x .\end{equation}
+The same holds if $m$ is restricted to a half line $m\le0$, with $n_*$ the integral over that part of the curve.
+\end{lemma}
+\begin{proof}
+Let $\Psi$ be $\psi$ times the Jacobian of $(\tau,a,b,m)$. We fix a small $\eps_0$, put $\la_v=(v/\eps_0)^{1/7}$, and keep $m$ fixed.
+
+\emph{Inner part, $\la\le\la_v$.} Let $\delta=v^{1/7}$ and $(\tau,a,b)=(\delta^4\hat\tau,\delta^2\hat a,\delta^3\hat b)$. By Lemma~\ref{two} $v^{-1}V_\gamma=\hat V_0+\delta\hat V_1+O(\delta^{11/6})$ on the bounded set that matters, where $\hat V_i=V_i(\hat\tau,\hat a,\hat b)$. Where $\hat V_0$ is close to $1$, $\hat\tau-\min\hat P$ is bounded below because $(\hat a,\hat b)$ is bounded, and so is $\partial_{\hat\tau}\hat V_0$. Hence $\{V_\gamma<v\}$ is the set $\hat\tau<T$ with $T=T_0-\delta\,\hat V_1(T_0)/\partial_{\hat\tau}\hat V_0(T_0)+O(\delta^{11/6})$. The term of order $\delta$ is odd in $\hat b$ and integrates to $0$. Since $\Psi=\Psi(0,0,0,m)+O(\delta^2)$, the inner part is $v^{9/7}[\mathrm{const}+O(\delta^{11/6})]$, and $\frac97+\frac{11}{42}=\frac{65}{42}$.
+
+\emph{Outer part, $\la\ge\la_v$.} Here $da\dd b\dd\tau=\la^8d\la\dd\omega_\Gamma\dd s$ with a smooth density $d\omega_\Gamma$ on $\Gamma$, and the part is $\int_{\la_v}\la^8\mathcal M(\la,v\la^{-7})\dd\la$ with $\mathcal M(\la,\eps)=\int_\Gamma d\omega_\Gamma\int ds\,\Psi\one\{\la^{-7}V_\gamma<\eps\}$, $\eps\le\eps_0$. Only $s\le c$ occurs. We first leave out $o$ in \eqref{wells}. Away from $(-1,0)$ the condition is $s_i\sqrt{h_i}<\sqrt\eps$, that is $s_i<$ a smooth function of $\sqrt\eps$. Near $(-1,0)$ we take $(s_1,s_2)$ as coordinates of $\Gamma\times\{s\}$, with a smooth density. The part $s_1>0\ge s_2$ is treated in the same way at fixed $s_2$. In the part $s_1,s_2>0$ we put $s_i=\sqrt\eps\,p_i$ and get $\eps$ times the integral over $p_1^2h_1+p_2^2h_2<1$. So $\mathcal M$ is a smooth function of $\sqrt\eps$ with uniform bounds, zero at $\eps=0$: $\mathcal M=\sum_{j\le3}A_j(\la)\eps^{j/2}+\mathcal R$. By the last statement of Lemma~\ref{edge}, and since $\Psi$ depends on $\la$ through $\la^4,\la^2,\la^3$ only,
+\[A_j=A_{j0}+\la A_{j1}+O(\la^2),\qquad\mathcal R=\mathcal R_0(\eps)+\la\mathcal R_1(\eps)+O(\la^2\eps^2),\qquad\mathcal R_i=O(\eps^2).\]
+The terms with the index $1$ are linear in the first variation $h_i^1$. By Lemma~\ref{two} the reflection $\hat b\to-\hat b$, which exchanges the wells, changes the sign of this variation, while $\Gamma$, $ds$ and the unperturbed problem are symmetric. So $A_{j1}=0$ and $\mathcal R_1=0$. The term $o$ changes $\mathcal M$ by at most $C\la^5\eps^2$, because it is present only in the quadrant $s_1,s_2>0$.
+
+Now $\int_{\la_v}^{\la_0}\la^8(v\la^{-7})^{j/2}\dd\la$ is a combination of $v^{j/2}$ and $v^{9/7}$. The remainder $O(\la^2)$ of $A_j$ gives $v^{j/2}\int_{\la_v}O(\la^{10-7j/2})\dd\la=\mathrm{const}\cdot v^{j/2}+O(v^{11/7})$, where $10-\frac{21}2>-1$ is used. Next, $\int\la^8\mathcal R_0(v\la^{-7})\dd\la=\frac17v^{9/7}\int_{v/\la_0^7}^{\eps_0}\eps^{-16/7}\mathcal R_0\dd\eps=\mathrm{const}\cdot v^{9/7}+O(v^2)$. The other two remainders are $O(v^{11/7})$ and $O(v^2\ln\frac1v)$. This proves \eqref{Nexp} up to the value of $n_*$.
+
+\emph{The constant.} $n_*$ comes only from $V_0=kG$ and $\Psi(0,0,0,m)$. By scaling it is a universal number times $\int\Psi(0,0,0,m)k(m)^{-9/7}\dd m$. For $f=f_4$ and $V=V_0$ Lemma~\ref{mellin}, applied to the power $v^{9/7}$, gives $\frac97M(\frac97)n_*$ as the coefficient of $\rho^{-9/7}$ in $\int\psi f(\rho V)$, and the formula for $I$ in \cite[Section 5]{C1} gives $\frac17M(\frac97)J\int\Psi k^{-9/7}\dd m$. So the number is $J/9$. Now use \eqref{meas}.
+\end{proof}
+The term $v^{10/7}$ would be the term of first order in $\la$. It would give $\rho^{1/14}$.
+\begin{lemma}\label{second}
+Let $y_0$ be a simple cusp with a second null geodesic $\gamma'$ to $x$. Then \eqref{Nexp} holds for $V=V(\cdot,x)$, and the cusp curve has an end point at $y_0$ on $\partial J^-(x)$.
+\end{lemma}
+\begin{proof}
+By \cite[Theorem 3]{C2} the tube around $\gamma'$ contributes the volume $U'^2$ for $U'\ge0$, with a smooth function $U'$ whose differential at $y_0$ is a multiple of the covector of $\gamma'$. By assumption $(\tau,a,b,U')$ are coordinates, and we take $m=U'$. For $U'>0$ the point $y$ is in the interior of $J^-(x)$. So $C_x$ is the part $m\le0$ of the curve $\tau=a=b=0$. We have $V=V_\gamma+(U'_+)^2-o'$ with an overlap $o'$ that vanishes unless $t>0$ and $U'>0$.
+
+\emph{The overlap.} Let $z=\exp_yX$ be a point near $y$ in both tubes. Then $D(\xi;z)\ge0$ for some $\xi$, and $U'(z)\ge0$. For $X$ in the closed future cone $(d_yD(\xi;\cdot)+dU')(X)\le-c|X|$, since the two covectors are causal, of the same time orientation, and not proportional. So $|X|\le C(t+U')$. The other end is the same, and $o'\le C(t+U')^4$. Since $V_\gamma\ge cG\ge c't^2$, we get $o'\le CV^2$.
+
+\emph{Three regions.} For $U'\le0$ we use Lemma~\ref{N} on a half line. For $U'>0$, $t\le0$ we have $V=U'^2$, and the integral of $\psi$ over $\{t\le0\}$ at fixed $U'$ is a smooth function of $U'$; this gives $v^{1/2},v,v^{3/2}$ and $O(v^2)$. For $U',t>0$ and without the overlap we get $\int_0^{\sqrt v}N(v-U'^2;U')\dd U'$, where $N(v;m)=a_1(m)v^{1/2}+a_2(m)v+O(v^{9/7})$ is \eqref{Nexp} at fixed $m$, with smooth $a_i$. This is a combination of $v$ and $v^{3/2}$ plus $O(v^{25/14})$. The overlap replaces $v$ by $v+O(v^2)$ in this part and changes it by $O(v^{25/14})$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{T}]
+Near $x$ we use Lemma~\ref{char}. Points outside $J^-(x)$ do not contribute, and near points $y_0\ll x$ the volume is bounded below, so the contribution is $O(\rho^{3/2-5})$. Near a regular point $N(v)=a_1v^{1/2}+a_2v+a_3v^{3/2}+o(v^{3/2})$ by \cite[Lemma 4]{C2}, and Lemma~\ref{mellin} gives $o(1)$. Near a simple cusp all causal curves from $y$ to $x$ are near $\gamma$ or $\gamma'$, by the limit curve theorem. So \eqref{Nexp} holds for $V$, and Lemma~\ref{mellin} gives $\rho^{3/2-9/7}\cdot\frac97M(\frac97)n_*+o(1)$. The set of simple cusps in $\supp\phi$ is compact, so a finite partition of unity finishes the proof.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{alt}]
+(a) is Theorem~\ref{S} for $z=\frac97$ with Theorem~\ref{T}. (b) If $M(\frac97)=0$, \eqref{law} is the claim. If $M(\frac97)\ne0$, the limit fails in the spacetime of \cite{C1}. The growing solution is from Theorem~\ref{S}. For finitely many layers $M=\Gamma P$ with a polynomial $P$; the zeros $\frac12,1,\frac97,\frac32$ need degree $4$, which means five layers, and \eqref{cond} fixes the factors. (c) For $x$ near $x_0$ and metrics near $g$ all points of $\partial J^-(x)$ near $y_0$ are regular or simple cusps, because the wells in \eqref{nf} are non-degenerate except at $a=b=0$, and the cusp curve still passes through $\{\phi>0\}$, by the remark after Lemma~\ref{unfold}. So (a) applies.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{nos}]
+By \eqref{sumG} and Fatou's lemma $\liminf_\rho\int_0^\infty v^{z-1}K_\rho\dd v\ge\kappa(z)\int_0^\infty P\cdot P^{1-2z}\dd P=\infty$ for $1<z<\frac32$, since by (i) $-G_\rho$ is positive near $0$ and so everywhere, and by (ii) $-G_\rho(P)\to P$. Let $N(v)=\int_{\{V(\cdot,x)<v\}\cap J^-(x)}\phi\dd\vol$. By \eqref{Nexp} and the expansion at regular points $N(v)=a_1v^{1/2}+a_2v+n_*v^{9/7}+r(v)$ with $n_*=\frac J9\int\phi\dd\mu_x>0$ and $|r(v)|\le C'v^{3/2}$ for all $v>0$, because $N$ is bounded and has this expansion at $0$. Since $\phi(x)=0$ and $K_\rho(\infty)=0$, $B_\rho\phi(x)=-\int_0^\infty K_\rho'N\dd v$, and $-\int_0^\infty K_\rho'v^z\dd v=z\int_0^\infty v^{z-1}K_\rho\dd v$. This is $0$ for $z=\frac12$ and $z=1$: the proof of Theorem~\ref{S} shows $\alpha=\beta=0$ under the assumption (i) alone. By (iii) the part with $r$ is bounded. So $B_\rho\phi(x)=\frac97n_*\int_0^\infty v^{2/7}K_\rho\dd v+O(1)\to+\infty$.
+\end{proof}
+
+\section{A focus at which every kernel fails}\label{lens}
+\subsection*{The spacetime}
+Let $w:\R\to[0,6]$ be smooth, even, of compact support, with $w(z)=6-30z^4$ for $|z|\le\frac12$ and $w(z)<6$ for $z\ne0$. Put $h(z)=-\int_0^z(z-z')w(z')\dd z'$. So $h''=-w$, $h$ is even, $h'$ is bounded, $h(z)>-3z^2$ for $z\ne0$, and $h=-3z^2+z^6$ for $|z|\le\frac12$. Let $\varrho\ge0$ be smooth with support in $[-\delta,\delta]$ and integral $1$, with a small $\delta>0$. On $\R^4$ with the coordinates $(u,v,z_1,z_2)$ let
+\begin{equation}\label{lensg}
+g=2\dd u\dd v+\varrho(u)h(z_1)\dd u^2+dz_1^2+dz_2^2,\qquad R=0,\quad R_{uu}=\tfrac12\varrho(u)w(z_1)\ge0,
+\end{equation}
+all other components of the Ricci tensor being $0$. This is a plane lens of null dust; its density does not depend on $v$ and $z_2$. The classical energy conditions hold.
+
+Future causal curves have $u'\ge0$, and $u'=0$ only in the direction $-\partial_v$. For $u_y<u_x$ let $S(y,x)$ be the minimum of $\int\frac12(|\dot z|^2+\varrho h)\dd u$ over the paths from $z_y$ to $z_x$. It exists, and $S(y,x)\ge|z_x-z_y|^2/2(u_x-u_y)-C(1+|z_y|+|z_x|)$. We have $y\le x$ if and only if either $u_y<u_x$ and $W:=v_y-v_x\ge S(y,x)$, or $u_y=u_x$, $z_y=z_x$ and $W\ge0$. So the metric is causal. $J^+(y)\cap J^-(x)$ is bounded by the lower bound for $S$, and closed since $S$ is lower semicontinuous, also for $u_x-u_y\to0$. A causal spacetime with compact causal intervals is globally hyperbolic. As in \cite[Lemma 1]{C1}
+\[V(y,x)=\int du\int_{\R^2}(W-e_u(z))_+\dd z,\qquad e_u(z)=S(y,(u,z))+S((u,z),x).\]
+
+\subsection*{The focus}
+Let $x_0=(1,0,0,0)$. As in \cite[Lemma 2]{C1} the solution of $j''=-3\varrho j$ with $j(1)=0$, $j'(1)=-1$ has a last zero $u_p\in(-1,-\delta)$ before $1$, and $u_p\to-\frac12$ for $\delta\to0$. Since $h>-3z^2$ away from $0$, the path $z_1=0$ is the only minimiser from $(u_p,0)$ to $(1,0)$ in the $z_1$ problem. The function $S$ is the sum of the function $S_1$ of the $z_1$ problem and of $|\Delta z_2|^2/2\Delta u$. For $y=(u_y,v_y,z_{y,1},m)$ near $(u_p,0,0,0)$ put $\sigma=-\delta-u_y$, $\sigma_p=-\delta-u_p$ and $W'=v_y-m^2/2(1-u_y)$. On the section $u=-\delta$ the function that decides is, with $\zeta=z_1$,
+\begin{equation}\label{six}
+\begin{gathered}
+e(\zeta)=\frac{(\zeta-z_{y,1})^2}{2\sigma}+S_1((-\delta,\zeta),x_0)=\frac{z_{y,1}^2}{2\sigma}+\mathsf Q(\zeta)+a\zeta^2+b\zeta,\qquad a=\tfrac12\bigl(\tfrac1\sigma-\tfrac1{\sigma_p}\bigr),\quad b=-\frac{z_{y,1}}\sigma,\\
+\mathsf Q(\zeta)=c\,\zeta^6+O(\zeta^8)\text{ even},\qquad c=\tfrac12\int\varrho(u)\Bigl(\frac{j(u)}{j(-\delta)}\Bigr)^6\dd u>0 .
+\end{gathered}
+\end{equation}
+Indeed, write a minimising path at the height $u_p$ as $\zeta j/j(-\delta)+\eta$. The mixed quadratic terms vanish, the quadratic form is positive in $\eta$, and $h$ has no quartic term, so $\eta=O(\zeta^5)$. With $\tau=W'-z_{y,1}^2/2\sigma$ the functions $(\tau,a,b,m)$ are coordinates of $y$, $d\vol=2\sigma^3\dd\tau\dd a\dd b\dd m$, and $y\le x_0$ if and only if $\tau\ge\min P$ with $P=\mathsf Q+a\zeta^2+b\zeta$.
+
+\emph{So the coefficients of $\zeta^4$ and $\zeta^3$ in a sextic minimum are not unfolded by $y$, and $m$ does not enter at all.} The curve $y(m)$ is $\tau=a=b=0$. All this holds in the same way for $x=(u_x,v_x,0,z_{x,2})$ with $u_x$ near $1$, with $u_p,\sigma_p,c$ depending smoothly on $u_x$. This gives the hypersurface $\{z_1=0\}$ in Theorem~\ref{F}.
+
+\subsection*{The volume of thin intervals}
+We integrate over $z_2$ first. With $r=u-u_y$ and $r'=1-u$
+\[V=\int du\,\frac43\Bigl(\frac{2rr'}{r+r'}\Bigr)^{1/2}\int(W'-e_u(z_1))_+^{3/2}\dd z_1 ,\]
+with $e_u$ now for the $z_1$ problem. For $|u|\le\delta$ there is a flow with $e_u\circ\Phi_u=e$ \cite[Lemma 4]{C1}. For $u<-\delta$ we use $\mathsf T=\sigma(\sigma-r)/r$ and get as in \cite[Lemma 5]{C1} $e_u=e^{\mathsf T}:=\min_\xi[e(\xi)+(\zeta-\xi)^2/2\mathsf T]$ with the measure $(1+\mathsf T/\sigma)^{-7/2}(\text{bounded, smooth})\dd\mathsf T\dd\zeta$; for $u>\delta$ the same from the other end. The weights are now $1$ for $\zeta$, $4$ for $a$, $5$ for $b$, $6$ for $\tau$, $10$ for $V$ and $15$ for the volume element. Put $a=\la^4\hat a$, $b=\la^5\hat b$, $\hat a^{10}+\hat b^8=1$, and $\tau-\min P=\la^6s$. The scaled function is $c\zeta^6+\hat a\zeta^2+\hat b\zeta+O(\la^2)$. If its limit had a global minimum with vanishing second derivative, the third derivative $120c\zeta^3$ would vanish there too, so $\zeta=0$ and $\hat a=\hat b=0$. So there are one or two non-degenerate wells, and two of equal depth only for $\hat b=0$, $\hat a<0$.
+\begin{itemize}
+\item[(A)] $V=\la^{10}(\hat V_0+o(1))$ uniformly on compact sets, with $V_0=q\int(\tau-c\zeta^6-a\zeta^2-b\zeta)_+^{3/2}\dd\zeta$ and $q=\frac43\int(2rr'/(r+r'))^{1/2}\,|j(u)/j(-\delta)|\dd u$. For fixed $\mathsf T$ this is clear, since the kernel is $(\zeta-\xi)^2/2\la^4\mathsf T$ in scaled variables. The set $\{e^{\mathsf T}<W'\}$ has a length $\le C\la(1+\sqrt{\la^4\mathsf T})$, so the integrand is at most $C\la^{10}(1+\mathsf T)^{-3}$, and dominated convergence applies.
+\item[(B)] For small $s$, $V=\la^{10}[\sum_{s_i>0}s_i^2h_i-o]$, $0\le o\le C\la^{10}s^4$, $o=0$ if only one $s_i$ is positive, $h_i\ge c'>0$ with uniformly bounded derivatives in $(\hat a,\hat b,s_i)$, and $h_i=h_i^0+O(\la)$ in every $C^k$ norm. This is \cite[Lemma 7]{C1} in one dimension: for one well with the scaled function $\mathsf q$ and $\mathsf T'=\la^4\mathsf T$ the variable $X=(1/\mathsf q''(0)+\mathsf T')^{1/2}\mathsf q'(\xi)$ gives
+\[\int(s-\mathsf q^{\mathsf T'})_+^{3/2}\dd\zeta=\bigl(1/\mathsf q''(0)+\mathsf T'\bigr)^{1/2}s^2\cdot(\text{smooth function of }s,\text{ bounds uniform in }\mathsf T'\ge0),\]
+and one integrates against $(1+\mathsf T/\sigma)^{-7/2}$. Both wells reach the same point only for $\mathsf T\ge c\la^{-4}/s$, which gives the bound for $o$.
+\end{itemize}
+
+\subsection*{The volume of a shell}
+Let $\psi\in C_c^\infty(O)$, $\Psi=2\sigma^3\psi$, and $N(v)=\int\psi\one\{0<V<v\}\dd\vol$. We divide at $\la_v=(v/\eps_0)^{1/10}$. The part $\la\le\la_v$ is $v^{3/2}(\mathrm{const}+o(1))$ by (A). The part $\la\ge\la_v$ is $\int\la^{14}\mathcal M(\la,v\la^{-10})\dd\la$ with $\mathcal M=\sum_{j\le3}A_j(\la)\eps^{j/2}+\mathcal R$ as in the proof of Lemma~\ref{N}, $A_j(\la)=A_{j0}+O(\la)$, $\mathcal R=O(\eps^2)$ and $\mathcal R(\la,\cdot)\to\mathcal R(0,\cdot)$. The terms $j=1,2$ and $\mathcal R$ give multiples of $v^{j/2}$ and of $v^{3/2}$ up to $o(v^{3/2})$. For $j=3$ the powers of $\la$ add up to $\la^{14-15}$, and
+\[v^{3/2}\int_{\la_v}^{\la_0}\Bigl(\frac{A_{30}}\la+O(1)\Bigr)d\la=v^{3/2}\Bigl[\frac{A_{30}}{10}\ln\frac1v+\mathrm{const}+o(1)\Bigr].\]
+So
+\begin{equation}\label{log}
+N(v)=a_1v^{1/2}+a_2v+\beta\,v^{3/2}\ln\tfrac1v+a_3v^{3/2}+o(v^{3/2}),\qquad\beta=\frac{\alpha_*}{10}\,2\sigma_p^3\,q^{-3/2}c^{3/4}\int\psi(y(m))\dd m .
+\end{equation}
+Here $\alpha_*$ is the number $A_{30}$ for $V=G_6:=\int(\tau-\zeta^6-a\zeta^2-b\zeta)_+^{3/2}\dd\zeta$ and $\Psi=1$, and the factor comes from $\zeta\to c^{-1/6}\zeta$, that is $V_0=qc^{-1/6}G_6(\tau,c^{-1/3}a,c^{-1/6}b)$.
+\begin{lemma}\label{alpha}
+$\displaystyle\alpha_*=\frac{805}{2808}\,12^{-1/4}\Bigl(\frac8{3\pi}\Bigr)^{3/2}=0.12045\ldots>0 .$
+\end{lemma}
+\begin{proof}
+\emph{One well.} Let $F(x)=f_2x^2+f_3x^3+\dots$, $f_2>0$. The two solutions of $F(x)=h$ near $0$ differ by $2(g_1h^{1/2}+g_3h^{3/2}+g_5h^{5/2}+\dots)$ with $g_n=\frac1n[x^{n-1}](F/x^2)^{-n/2}$ by Lagrange's formula. With $\int_0^s(s-h)^{3/2}d(h^{k+1/2})=\frac{\Gamma(k+\frac32)\Gamma(\frac52)}{\Gamma(k+3)}s^{k+2}$ we get
+\[\int(s-F)_+^{3/2}\dd x=As^2+Bs^3+C's^4+\dots,\qquad A=\tfrac{3\pi}8g_1,\quad B=\tfrac{3\pi}{16}g_3,\quad C'=\tfrac{15\pi}{128}g_5 .\]
+If this is $v$, the coefficient of $v^{3/2}$ in $s$ is $\frac{5B^2}{8A^{7/2}}-\frac{C'}{2A^{5/2}}=\frac{15\pi}{256}\bigl(\frac8{3\pi}\bigr)^{5/2}f_2^{-5/4}(q_3^2-q_5)$ with $q_3=g_3f_2^{3/2}$, $q_5=g_5f_2^{5/2}$.
+
+\emph{The edge.} We describe $(a,b)$ by the position $z$ of the lowest well and by $\varphi=f_2/z^4$. At $z=1$ we have $f_2=\varphi=15+a$, $f_3=20$, $f_4=15$, $f_5=6$, $f_6=1$, and $da\dd b=2\varphi\dd\varphi\,d\la/\la$ there. The well at $z=1$ is the lowest one for $b<0$, that is $a>-3$, $\varphi>12$. Then
+\[q_3^2-q_5=\frac1{2\varphi}-\frac{2805}{8\varphi^2}+\frac{19875}{\varphi^3}-\frac{226250}{\varphi^4},\]
+and with both signs of $z$ the contribution of the edge is
+\[2\int_{12}^\infty2\varphi\,\tfrac{15\pi}{256}\bigl(\tfrac8{3\pi}\bigr)^{5/2}\varphi^{-5/4}(q_3^2-q_5)\dd\varphi=\tfrac58\bigl(\tfrac8{3\pi}\bigr)^{3/2}12^{-1/4}\bigl(-\tfrac{112}{351}\bigr).\]
+
+\emph{The tie.} For $b=0$, $a=-3z^4$ the wells at $\pm z$ are equally deep. Let $s_\pm$ be the heights above them and $D'=s_--s_+$. In the quadrant $s_\pm>0$ the first step has used the lowest well alone. There
+\[G_6=A(s_+^2+s_-^2)-A'(s_+-s_-)^2(s_++s_-)+B(s_+^3+s_-^3)+O(|s|^4),\]
+where $A'$ is the derivative of the coefficient $A$ of the well $+$ with respect to $D'$. In polar coordinates the area of $\{G_6<v\}$ has the term $-\frac{v^{3/2}}{2A^{5/2}}(\frac43B-\frac23A')$, and the lowest well alone gives $-\frac{v^{3/2}}{2A^{5/2}}(2B-A')$. The difference $\frac{v^{3/2}}{6A^{5/2}}(2B-A')$ has to be added. The measure is $da\dd b=6\,dD'\,d\la/\la$ at $z=1$. With $\varphi=12$, $B=\frac{3\pi}{16}12^{-3/2}\cdot\frac{10}9$ and $A'=\frac{3\pi}{16}12^{-3/2}\cdot\frac54$ this gives $A^{-5/2}(2B-A')=\bigl(\frac8{3\pi}\bigr)^{3/2}12^{-1/4}\cdot\frac{35}{72}$. Finally $\frac{35}{72}-\frac58\cdot\frac{112}{351}=\frac{805}{2808}$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{F}]
+Let $f$ be admissible. All points of $\partial J^-(x_0)\cap O$ are covered by \eqref{log}. In Lemma~\ref{mellin} the terms $a_1,a_2,a_3$ drop out by \eqref{cond}, and the logarithm gives
+\begin{equation}\label{C}\lim_{\rho\to\infty}B^f_\rho\phi(x_0)=-\tfrac32c_1M'(\tfrac32)\,\beta=\sqrt{2\pi/3}\;\beta\qquad\text{for every admissible }f .\end{equation}
+So $C=\sqrt{2\pi/3}\,\frac{\alpha_*}{10}\,2\sigma_p^3q^{-3/2}c^{3/4}>0$.
+
+\emph{Families.} Put $T_\rho(N)=-\int_0^\infty K_\rho'(v)N(v)\dd v$. Then $\int\phi K_\rho(V)\dd\vol=T_\rho(N)$ for the shell function $N$ of $\phi$. Let $\chi(v)$ be a cutoff function, $1$ near $0$. By the two assumptions $T_\rho((1-\chi)N)\to0$ for bounded $N$, and $T_\rho(\chi N)\to0$ if $N=o(v^{3/2})$. Flat fields with support near a point of the cone away from $x$ have $N=a_1v^{1/2}+a_2v+a_3v^{3/2}+O(v^2)$ with arbitrary $a_i$. So $T_\rho(\chi v^{i/2})\to0$ for $i=1,2,3$. Now take a flat field near $x$ with $\phi(x)=0$, $d\phi(x)=0$ and the quadratic part $Q(\xi,\xi)$. With $s=\tau^2$, $\la=\xi^0$ and $e=s/\la^2$ the leading part of $dN/ds$ is $\int_{\sqrt s}\la^3\,\frac12(1-e)^{1/2}g_2(e)\dd\la$, with $g_2=4\pi(Q_{00}+\frac13(1-e)\sum Q_{ii})$. The coefficient of $e^2$ in $\frac12(1-e)^{1/2}g_2$ is $\frac\pi4\tr Q$ with $\tr Q=\sum Q_{ii}-Q_{00}$, and $\int_{\sqrt s}\la^3(s/\la^2)^2\dd\la=\frac12s^2\ln\frac1s+\mathrm{const}\cdot s^2$. The other terms and the terms of higher order in $\xi$ give pure powers of $s$ up to $s^3$ and a remainder $o(s^3)$ in $N$. With $v=\mathsf cs^2$
+\[N(v)=b_1v^{1/2}+b_2v+\frac\pi{48}\mathsf c^{-3/2}\tr Q\;v^{3/2}\ln\tfrac1v+b_3v^{3/2}+o(v^{3/2}).\]
+The limit of $B_\rho\phi(x)$ is $\Box\phi(x)=2\tr Q$. Hence $T_\rho(\chi v^{3/2}\ln\frac1v)\to\frac{96}\pi\mathsf c^{3/2}=\sqrt{2\pi/3}$. Insert \eqref{log}.
+\end{proof}
+
+\section{Smeared operators: proof of Theorem \ref{Sm}}\label{smear}
+Put $b(n,j)=\binom nj\eps^j(1-\eps)^{n-j}\in[0,1]$. (a) $n(y,x)$ is a Poisson variable with the mean $\rho V(y,x)$, so $\E b(n,j)=e^{-\rho_kV}(\rho_kV)^j/j!$ and $\E F_\eps(n)=f(\rho_kV)$. The Mecke formula gives $\E\,\mathcal B\phi(x)=\sqrt{\rho_k}\,[c_0\phi(x)+c_1\eps\rho\int\phi f(\rho_kV)]$, which is $B^f_{\rho_k}\phi(x)$.
+
+(b) By Poincar\'e's inequality for Poisson processes \cite{LP} $\Var\mathcal B\phi(x)\le\rho\int\E|\mathsf D_z\mathcal B\phi(x)|^2\dd\vol(z)$, where $\mathsf D_z$ is the change when a point $z$ is added. It vanishes unless $z\in D:=J^-(x)\cap J^+(\supp\phi\cap J^-(x))$, a set of finite volume $|D|$. From $b(n+1,j)-b(n,j)=\eps(b(n,j-1)-b(n,j))$ we get $|F_\eps(n+1)-F_\eps(n)|\le2\eps\sum|b_j|$. So
+\[|\mathsf D_z\mathcal B\phi(x)|\le|c_1|\sqrt{\rho_k}\,\eps\,\|\phi\|_\infty\sum|b_j|\,(1+2\eps\mathsf N),\]
+where $\mathsf N$ is the number of sprinkled points in $D$. Since $\eps\rho=\rho_k$,
+\[\Var\mathcal B\phi(x)\le c_1^2\|\phi\|_\infty^2\bigl(\textstyle\sum|b_j|\bigr)^2|D|\,\frac{\rho_k^3}\rho\,\bigl(2+8\rho_k|D|+8\rho_k^2|D|^2\bigr).\]
+The other statements follow from (a) and the theorems for $B^f_{\rho_k}$. \hfill$\square$
+
+By Chebyshev's inequality the value on one sprinkling drawn at random is close to the limit with a probability that tends to $1$, and along densities with $\sum\rho_{k,n}^5/\rho_n<\infty$ almost surely.
+
+\section{Remarks, with their status}\label{remarks}
+\begin{remark}[a term on the light cone; by hand]\label{lcterm}
+The operators of \cite{SA} have in addition a multiple of $\delta(\tau^2)$ in the kernel. If $\tau^2$ is written with the volume, $\tau^2=(V/\mathsf c)^{1/2}$, this term sees only the coefficient of $v^{1/2}$ in the shell function $N$. It replaces the condition $M(\frac12)=0$ by another one and does not act on $v^{9/7}$. The identity \eqref{sum} keeps its form, since the term contributes only to $\alpha$ in the proof. The stable operator of \cite{SA} has $G(P)=-P\int_0^\infty ue^{-u}(u+\frac P2)^{-1}\dd u$, which is negative for $P>0$, and it diverges at simple cusps like the others. If $\tau$ is taken as the geodesic distance, the operator is another one and not covered.
+\end{remark}
+\begin{remark}[an example; by hand]
+Let $N=\R\times\mathcal S\times\R$ with the metric $-dt^2+h_{\mathcal S}+dz^2$, where $\mathcal S$ is a complete surface, and $x=(0,o,0)$. Let $p$ be an end point of the cut locus of $o$ in $\mathcal S$, at the distance $l$, with one minimal geodesic to $o$, let $j_{\mathcal S}$ be the Jacobi field along it that vanishes at both ends and has the slope $1$, and let $l+c\vartheta^4+\dots$ be the length of the broken path to $o$ near the direction $\vartheta$. Then the cusp curve is the hyperbola $t^2-z^2=l^2$ over $p$, and \eqref{mu} gives
+\[d\mu_x=2\,Q_0^{-9/7}c^{15/14}\,\frac{l\dd z}{\sqrt{l^2+z^2}},\qquad Q_0=\frac{4\sqrt2}3\int_0^lj_{\mathcal S}(s)\Bigl(\frac{s(l-s)}l\Bigr)^{1/2}\dd s .\]
+This is a constant times the rapidity, as it must be, since the boosts of the $(t,z)$ plane fix $x$. A calculation from the distance function of $\mathcal S$, without the lemmas above, gave the same leading term.
+\end{remark}
+\begin{remark}[other singularities; by hand]\label{others}
+A minimum of type $\theta^{2k}$ of which $y$ unfolds only $1,\theta,\theta^2$ (this much is always unfolded) has $z=\frac{6k-3}{3k+1}$, that is $\frac97,\frac32,\frac{21}{13},\dots$. Each further unfolded direction raises $z$. So below $\frac32$ there is only $\frac97$, and $\frac32$ itself appears only for $k=3$ if the fourth direction does not unfold at all, as in Section~\ref{lens}. If it does, a sextic focus has $z=\frac{18}{10}$. Two directions focused at once, the ring behind a round lens and the focus of a plane wave have $z=2$. For a generic metric one expects only regular points and simple cusps for all $x$ outside a set of codimension one. In the spacetime \eqref{lensg}, for $x$ near $x_0$ with $z_{x,1}\ne0$, all points of the cone near the focus are regular or simple cusps, because the fourth derivative of the function $e$ is positive there. So the kernel \eqref{five} has the right limit at these $x$, and the set of exceptional points near $x_0$ is the hypersurface $\{z_1=0\}$, which has measure zero.
+\end{remark}
+\begin{remark}[averages over $x$; by hand]
+The constants in Sections~\ref{cusps} to \ref{shell} depend continuously on $x$. So we expect that for a stable kernel the integral of $B^f_\rho\phi(x)$ against a function of $x$ near $x_0$ diverges as well, in the situation of Corollary~\ref{alt}(c). This is not proved here. For the lens of \cite{C1} the limit is uniform in $x$, by the theorem and the remark there for finitely many layers, so there the average diverges too.
+\end{remark}
+\begin{remark}[where such cusps occur]
+Proved: in the vacuum region of the lens of \cite{C1}, and for all metrics close to it. Known from other work, type of the points not proved here: the light cones of the Kerr metric have caustic tubes whose section is an astroid with four cusps \cite{RB,Kl}. By hand: one expects simple cusps behind every lens that is not exactly round. There are none in flat or hyperbolic Friedmann spacetimes and in de Sitter space \cite{C2}.
+\end{remark}
+
+\section{Programs}
+The folder \texttt{programs} contains the following programs. Each ends with a line that begins with \texttt{RESULT}, has a control that must give the opposite answer, and returns the exit code $1$ if a check fails. No theorem depends on them, except that $J>0$ rests on \texttt{certJ.py} of \cite{C1}.
+\begin{itemize}\itemsep1pt
+\item \texttt{exact.py}, rational arithmetic: \eqref{cond} for four, five and the six layers of \cite{C3}, uniqueness data of \eqref{five}, the numbers in the proof of Lemma~\ref{alpha}, the exponents. Control: two changed coefficients.
+\item \texttt{symbol.py}, floating point: both sides of \eqref{sum} at $z=\frac97$ and $z=\frac65$ with the tolerance $3\cdot10^{-4}$, for the same three kernels, for a smooth kernel and for the operator of \cite{SA} in Remark~\ref{lcterm}; for the last two also a comparison with the symbol in closed form; the changes of sign of $g$ for $10^{-2}<Z<3\cdot10^4$. Control: a kernel for which $M(\frac12)$, $M(1)$, $M(\frac32)$ are not $0$.
+\item \texttt{sumrule.py}, ball arithmetic for rounding: \eqref{sum} for five kernels at three values of $z$ with the tolerance $10^{-14}$, and the zero $Z_0=1.4822$ of $g$ for \eqref{five}. A kernel with one wrong coefficient is the control inside the program. The quadrature errors are estimated, not enclosed.
+\item \texttt{focus.py}, floating point: $\alpha_*$ from the volume of a section, without the expansions in Lemma~\ref{alpha}, and the constant \eqref{C} in the model $V=G_6$ for four and for five layers; with the argument \texttt{4} the constants $\frac4{\sqrt6}\cdot0.0195$ and $0$ at a cusp. Ranges and error estimates were fixed in the program before its first run. Result: $\alpha_*=0.120457$; $0.017427\pm0.000003$ and $0.017365\pm0.000026$ for the expected $0.017433$; at a cusp $0.031851\pm0.000002$ and $-0.00011\pm0.00002$ for the expected $0.03185$ and $0$. The errors are estimates and are too small for five layers: the last value is more than four of them away from $0$, and it passes only because the code allows $8\cdot10^{-5}$ for rounding, which its written criterion did not say. The program tests the model $V=G_n$ only. It does not test the volume in the spacetime \eqref{lensg}, that is, the factor $2\sigma_p^3q^{-3/2}c^{3/4}$ in \eqref{log}. An earlier numerical test of the same model with two kernels, by fits, did not confirm the constant (the fits scattered between $-0.016$ and $0.034$) and is not included. Control: a kernel with one changed coefficient.
+\end{itemize}
+
+\section{Search for earlier work}\label{search}
+The search was made on 24 December 2026 in three steps and is not finished. \emph{Searched:} the public repository \cite{K}, all branches, pull requests, issues and notes, by words, with the pull requests 164, 165, 184 and the notes named above read; other public repositories on causal sets by description; DataCite, which covers Zenodo and OSF, for causal sets with caustics, cusps, conjugate points, the d'Alembertian, smearing and layers, and for causal sets in general since 20 November (titles of the newer half, and the abstracts of the closest records); the INSPIRE lists of papers that cite \cite{BBD,Be,ASS,BD,S,D,DLL,BK,MW,BEP}, for some of them only recent years (titles); the arXiv listings of October to 23 December 2026 in gr-qc, hep-th and math-ph, and a part of the gr-qc listing of 24 December (titles); HAL (one query); OpenAlex, records on causal sets since October 2026 (about 200 of 267 titles). \emph{Read:} the texts of \cite{ASS,BBD,Be,U}; Sections 1 to 4 of \cite{U3}; \cite{Kh2} except the appendix and the data; the passages on the Mellin transform in \cite{Ka}; the part on the continuum limit in \cite{BEP}, the rest by words; parts of \cite{Cl,MW,S}; in \cite{BK}, whose operator is studied in Minkowski space, only the passages found with the words curvature, caustic and stability. \emph{Not searched, or not read:} Semantic Scholar, viXra, MathOverflow; the full texts of \cite{BK,Cl,Ka,MW}; \cite{Ma}, of which we know only the abstract; \cite{GDT}, which we know only through \cite{ASS,Cl}; the literature on Mellin and Bessel transforms, where the calculation behind \eqref{sum} is standard, and on fractional moments of spectral densities. In the works that we read we did not find Theorem~\ref{nos} and, apart from the mechanism in \cite{K}, not Theorem~\ref{F}; for the reasons just given this is not a claim of priority. If you know earlier work, please write to the author, and it will be credited.
+
+\section*{Use of AI tools}
+Artificial intelligence was used for assistance in this work: in finding and writing the proofs, in the programs, in the literature search, in the internal checks and in the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small
+\bibitem{AGV} V.~I.~Arnold, S.~M.~Gusein-Zade, A.~N.~Varchenko, Singularities of Differentiable Maps, Volume I, Birkh\"auser, 1985.
+\bibitem{ASS} S.~Aslanbeigi, M.~Saravani, R.~D.~Sorkin, Generalized causal set d'Alembertians, JHEP 06 (2014) 024, arXiv:1403.1622.
+\bibitem{Be} A.~Belenchia, Universal behaviour of generalized causal set d'Alembertians in curved spacetime, Class.\ Quantum Grav.\ 33 (2016) 135011, arXiv:1510.04665.
+\bibitem{BBD} A.~Belenchia, D.~M.~T.~Benincasa, F.~Dowker, The continuum limit of a 4-dimensional causal set scalar d'Alembertian, Class.\ Quantum Grav.\ 33 (2016) 245018, arXiv:1510.04656.
+\bibitem{BD} D.~M.~T.~Benincasa, F.~Dowker, The scalar curvature of a causal set, Phys.\ Rev.\ Lett.\ 104 (2010) 181301, arXiv:1001.2725.
+\bibitem{BK} M.~Bogu\~n\'a, D.~Krioukov, Local d'Alembertian for causal sets, Phys.\ Rev.\ D 113 (2026) 024046, arXiv:2506.18745.
+\bibitem{BEP} G.~P.~de Brito, A.~Eichhorn, C.~Pfeiffer, Higher-order curvature operators in causal set quantum gravity, arXiv:2301.13525.
+\bibitem{C1} A.~Canli, Light-cone cusps and the continuum limit of the causal set d'Alembertian in four dimensions, version 1.1, 2026, \texttt{github.com/arhancanli/quantavane-causal-set-caustics}.
+\bibitem{C2} A.~Canli, The continuum limit of the four-dimensional causal set action in regions without null conjugate points, version 1.1, 2026, \texttt{github.com/arhancanli/quantavane-causal-set-continuum-limit}.
+\bibitem{C3} A.~Canli, Stable averaged causal set d'Alembertians in every dimension, and a bounded Green function in four dimensions, version 2.0, 2026, \texttt{github.com/arhancanli/quantavane-stable-causal-set-dalembertian}.
+\bibitem{Cl} S.~M.~Cleary, Sign structure of the Fourier transform of causal-set volume kernels, and the failure of spectral positivity for retarded volume-kernel d'Alembertians, Zenodo, 13 December 2026, doi:10.5281/zenodo.25163647.
+\bibitem{D} F.~Dowker, Boundary contributions in the causal set action, Class.\ Quantum Grav.\ 38 (2021) 075018, arXiv:2007.13206.
+\bibitem{DLL} F.~Dowker, R.~Liu, D.~Lloyd-Jones, Timelike boundary and corner terms in the causal set action, Class.\ Quantum Grav.\ 42 (2025) 205006, arXiv:2501.00139.
+\bibitem{EN} J.~Ehlers, E.~T.~Newman, The theory of caustics and wavefront singularities with physical applications, J.\ Math.\ Phys.\ 41 (2000) 3344, arXiv:gr-qc/9906065.
+\bibitem{FS} H.~Friedrich, J.~M.~Stewart, Characteristic initial data and wavefront singularities in general relativity, Proc.\ R.\ Soc.\ Lond.\ A 385 (1983) 345.
+\bibitem{GR} M.~Gadioux, H.~S.~Reall, Creases, corners and caustics: properties of non-smooth structures on black hole horizons, arXiv:2303.15512.
+\bibitem{GDT} A.~Gonz\'alez Dom\'inguez, S.~E.~Trione, On the Laplace transforms of retarded, Lorentz-invariant functions, Adv.\ Math.\ 31 (1979) 51.
+\bibitem{HKP} W.~Hasse, M.~Kriele, V.~Perlick, Caustics of wavefronts in general relativity, Class.\ Quantum Grav.\ 13 (1996) 1161.
+\bibitem{K} q5m-ai, causal-sets, public repository, \texttt{github.com/q5m-ai/causal-sets}, branch \texttt{issue-81-general-coverage}, pull requests 164 (13 October 2026) and 184 (merged 20 October 2026).
+\bibitem{Ka} S.~Kaneko, Renewal structure and critical dimension of causal set d'Alembertians, Zenodo, 2026, doi:10.5281/zenodo.23091783.
+\bibitem{Kh} A.~M.~Khedayr, A stable smeared causal-set d'Alembertian in four dimensions: a computer-assisted proof, Zenodo, 23 November 2026, doi:10.5281/zenodo.24459340.
+\bibitem{Kh2} A.~M.~Khedayr, Every causal-set d'Alembertian with two extra layers is unstable in six to eleven dimensions: a computer-assisted proof, and a graph-built operator that is stable in four dimensions but not in five, Zenodo, 24 December 2026, doi:10.5281/zenodo.25580591.
+\bibitem{Kl} T.~P.~Kling et al., Examining the Kerr metric through wave fronts of null geodesics, Gen.\ Relativ.\ Gravit.\ 51 (2019) 32, arXiv:1903.00990.
+\bibitem{LP} G.~Last, M.~Penrose, Lectures on the Poisson Process, Cambridge University Press, 2017.
+\bibitem{Lo} R.~J.~Low, Stable singularities of wave-fronts in general relativity, J.\ Math.\ Phys.\ 39 (1998) 3332.
+\bibitem{Ma} N.~Ma, All-dimension causal-diamond Benincasa--Dowker Mellin-residue theory, Zenodo, 13 December 2026, doi:10.5281/zenodo.25144326.
+\bibitem{MW} L.~Machet, J.~Wang, On the horizon entropy of a causal set, arXiv:2012.06212.
+\bibitem{RB} K.~P.~Rauch, R.~D.~Blandford, Optical caustics in a Kerr spacetime and the origin of rapid X-ray variability in active galactic nuclei, Astrophys.\ J.\ 421 (1994) 46.
+\bibitem{SA} M.~Saravani, S.~Aslanbeigi, Dark matter from spacetime nonlocality, Phys.\ Rev.\ D 92 (2015) 103504, arXiv:1502.01655.
+\bibitem{S} R.~D.~Sorkin, Does locality fail at intermediate length-scales?, in: Approaches to Quantum Gravity, Cambridge University Press, 2009, arXiv:gr-qc/0703099.
+\bibitem{Su} S.~Surya, The causal set approach to quantum gravity, Living Rev.\ Relativ.\ 22 (2019) 5, arXiv:1903.11544.
+\bibitem{U} Y.~Umemoto, Why two dimensions are special for causal-set d'Alembertians: spectral functions and stability of the generalised operators, Zenodo, 2 December 2026, doi:10.5281/zenodo.24748879, version 2: doi:10.5281/zenodo.24782221.
+\bibitem{U3} Y.~Umemoto, The spin-2 ghost of causal-set actions: an operator formula, a universal Mellin zero, and a shape-sensitive mean action that avoids it, Zenodo, 4 December 2026, doi:10.5281/zenodo.24782332.
+\end{thebibliography}
+\end{document}

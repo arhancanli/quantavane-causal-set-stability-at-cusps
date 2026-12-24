@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these results or the programs, please cite them as below."
+title: "Volume-kernel causal set d'Alembertians at light-cone cusps: stability in flat space or a continuum limit, not both"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+abstract: "Limit of causal set d'Alembertians with a volume kernel in four-dimensional curved spacetimes at cusps of the light cone: every kernel that is stable in flat space diverges there, and every kernel with the right limit has a growing solution in flat space. For finitely many layers the identity behind this is due to A. M. Khedayr (doi:10.5281/zenodo.25580591) in another form; the structure behind it was stated before by Y. Umemoto (doi:10.5281/zenodo.24782332), and for special kernels by S. Kaneko (doi:10.5281/zenodo.23091783). That five layers are never stable is a theorem of Umemoto (doi:10.5281/zenodo.24748879). The exponent 3/14 was known for the action (github.com/q5m-ai/causal-sets, pull request 164)."
+date-released: 2026-12-24
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-causal-set-stability-at-cusps"
+preferred-citation:
+  type: article
+  title: "Volume-kernel causal set d'Alembertians at light-cone cusps: stability in flat space or a continuum limit, not both"
+  authors:
+    - family-names: Canli
+      given-names: Arhan
+      affiliation: Quantavane
+  year: 2026
+  url: "https://github.com/arhancanli/quantavane-causal-set-stability-at-cusps"
