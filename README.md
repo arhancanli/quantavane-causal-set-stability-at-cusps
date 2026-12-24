@@ -1,6 +1,6 @@
 # Volume-kernel causal set d'Alembertians at light-cone cusps: stability in flat space or a continuum limit, not both
 
-**Arhan Canli** (Quantavane). Preprint, version 1.0, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed, and not checked by anybody outside the project. The proofs are not formalized in a proof assistant.
+**Arhan Canli** (Quantavane). Preprint, version 1.1, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed, and not checked by anybody outside the project. The proofs are not formalized in a proof assistant.
 
 In causal set theory spacetime is a discrete partial order. Benincasa and Dowker (2010) gave a discrete d'Alembertian with four layers, and Aslanbeigi, Saravani and Sorkin (2014) a family with any number of layers. The mean of such an operator over random sprinklings of density ρ is an integral over the past of a point x, with a kernel that depends only on the volume V of the causal interval. This paper studies the limit of large ρ in four-dimensional curved spacetimes when the past light cone of x has a cusp in the support of the field.
 
@@ -24,8 +24,8 @@ A term v^z in the volume of the shell {V < v} below x contributes ρ^(3/2 - z) M
 - "Growing solution" refers to exponentials in flat space, for the averaged operator.
 - An operator with growing solutions need not have the right limit at cusps. The operator with four layers is not stable and does not have this limit.
 - Theorem 5 is about special points of a special spacetime. The points for which it is shown have measure zero. Whether some kernel has the right limit for almost every x in every spacetime is not known to us.
-- For general metrics nothing is proved about averages over x.
-- Nothing is proved here about the action, about dimensions other than four, or about single sprinklings when the nonlocality length is not much larger than the discreteness length.
+- Nothing is proved here about averages over x in general metrics. If all points of the light cones in the support are regular or simple cusps, see Proposition 1 of the later paper [causal-set-action-at-cusps](https://github.com/arhancanli/quantavane-causal-set-action-at-cusps).
+- Nothing is proved here about the action (for causal intervals in general spacetimes see the later paper [causal-set-action-at-cusps](https://github.com/arhancanli/quantavane-causal-set-action-at-cusps)), about dimensions other than four, or about single sprinklings when the nonlocality length is not much larger than the discreteness length.
 
 ## Earlier work
 - The family of operators, the conditions on the layers, the symbol g and the criterion of stability are due to Aslanbeigi, Saravani and Sorkin ([arXiv:1403.1622](https://arxiv.org/abs/1403.1622)).
@@ -37,6 +37,10 @@ A term v^z in the volume of the shell {V < v} below x contributes ρ^(3/2 - z) M
 - For four layers and one lens the law at cusps is in our paper [causal-set-caustics](https://github.com/arhancanli/quantavane-causal-set-caustics); a remark there extends it to finitely many layers. The case without conjugate points is in [causal-set-continuum-limit](https://github.com/arhancanli/quantavane-causal-set-continuum-limit).
 
 Section 10 of the paper lists what was searched, what was read and what was not. The search is not complete, and we make no claim of priority. If you know other earlier work, please open an issue and it will be credited.
+
+## Versions
+- **1.1** (24 December 2026): pointers to [causal-set-action-at-cusps](https://github.com/arhancanli/quantavane-causal-set-action-at-cusps). The theorems, the proofs and the programs are unchanged.
+- **1.0** (24 December 2026): first version.
 
 ## What a reader should check
 The proof of Theorem 1 is one page and can be checked alone. The long part is Theorem 2: Lemma 10 (the volume near a cusp, two terms) and Lemma 11 (uniform behaviour at the edge). In Theorem 5 the number α\* (Lemma 14) is an elementary but long calculation. The positive constant J in Theorem 2 comes from causal-set-caustics; its sign is computer-assisted (interval arithmetic). The proofs also use Theorem 3 and Lemmas 1, 4 and 8 of causal-set-continuum-limit.
